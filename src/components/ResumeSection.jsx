@@ -147,20 +147,20 @@ export default function ResumeSection() {
             onClick={() => window.print()}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-medium transition-all hover:border-[rgb(var(--ac)/0.4)] self-start sm:self-auto cursor-pointer"
           >
-            <Printer className="w-3.5 h-3.5 ac-text" /><span>Save / Print Clean CV</span>
+            <Printer className="w-3.5 h-3.5 ac-text" /><span>Save / Print CV</span>
           </button>
         </div>
       </Reveal>
 
-      <Chapter no="01" icon={GraduationCap} kicker="Academic Background" title="Where I’m learning." blurb="The timeline fills in as you scroll. Each stop is a step in how I got into building software.">
+      <Chapter no="01" icon={GraduationCap} kicker="Academic Background" title="Where I’m learning." blurb="Here's a quick look at my academic journey and the institutions that shaped my skills.">
         <EducationTimeline />
       </Chapter>
 
-      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving. Hover or tap a logo to see its name.">
+      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving.">
         <SkillGroups />
       </Chapter>
 
-      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Everything on one page, with no tiny boxes to squint at.">
+      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Everything you need to know about me.">
         <BiodataList />
       </Chapter>
 
@@ -172,7 +172,7 @@ export default function ResumeSection() {
             <p className="font-mono text-xs uppercase tracking-widest ac-text mb-4">Open to internship &amp; collaboration</p>
             <h3 className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-50 leading-tight">
               Let’s build something{' '}
-              <span className="font-serif italic font-normal ac-text">worth shipping.</span>
+              <span className="font-serif italic font-normal ac-text">together.</span>
             </h3>
             <p className="mt-9 text-sm text-slate-400">Find me here</p>
             <SocialLinks size="lg" className="mt-4 justify-center flex-wrap" />

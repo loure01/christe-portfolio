@@ -24,6 +24,15 @@ function GithubIcon({ className = 'w-4 h-4' }) {
   );
 }
 
+/* One shared style so every project title uses exactly the same font */
+const TITLE_STYLE = {
+  fontFamily: "'Space Grotesk', system-ui, -apple-system, sans-serif",
+  fontWeight: 600,
+  letterSpacing: '-0.01em',
+  textTransform: 'none',
+  fontVariantNumeric: 'normal'
+};
+
 export default function App() {
   const [selectedDay, setSelectedDay] = useState('All');
   const [takeaway, setTakeaway] = useState('all');
@@ -110,10 +119,13 @@ export default function App() {
             </nav>
 
             <div className="flex items-center gap-2">
-              <ThemeToggle mode={mode} onToggle={toggleMode} />
-              <button onClick={nextTheme} aria-label={`Accent: ${theme}. Click to change`} title={`Accent: ${theme}`} className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.5)] transition-all cursor-pointer">
-                <Palette className="w-4 h-4 ac-text" />
-              </button>
+              {/* phones: contacts are hidden, so the display controls live here */}
+              <div className="flex sm:hidden items-center gap-2">
+                <ThemeToggle mode={mode} onToggle={toggleMode} />
+                <button onClick={nextTheme} aria-label={`Accent: ${theme}. Click to change`} title={`Accent: ${theme}`} className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.5)] transition-all cursor-pointer">
+                  <Palette className="w-4 h-4 ac-text" />
+                </button>
+              </div>
               <SocialLinks size="sm" tip="bottom" className="hidden md:flex" />
             </div>
           </div>
@@ -179,8 +191,7 @@ export default function App() {
                             <ArrowUpRight className="w-4 h-4" />
                           </span>
                         </div>
-                        <h3 className="font-sans text-lg font-semibold tracking-tight text-slate-50 mb-2">
-  {project.title}</h3>
+                        <h3 style={TITLE_STYLE} className="text-lg text-slate-50 mb-2">{project.title}</h3>
                         <p className="text-sm text-slate-400 leading-relaxed mb-5">{project.summary}</p>
                       </div>
                       <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.05]">
@@ -199,7 +210,7 @@ export default function App() {
                 <div>
                   <p className="text-xs uppercase tracking-widest ac-text mb-2 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />Industry Immersion</p>
                   <h2 className="text-2xl sm:text-3xl font-semibold text-slate-100">HCDC Cebu Educational Tour</h2>
-                  <p className="text-sm text-slate-400 mt-1">Hover any card to reveal the full photograph, or click to inspect in fullscreen.</p>
+                  <p className="text-sm text-slate-400 mt-1">Here's a look at the highlights from our educational tour.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {days.map((d) => (
@@ -237,6 +248,16 @@ export default function App() {
           </div>
         </footer>
 
+        {/* Display controls: floating, separate from contacts (hidden on phones; they're in the header there) */}
+        <div className="hidden sm:flex fixed bottom-6 right-6 z-50 items-center gap-1.5 p-1.5 rounded-2xl bg-[#13161F]/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30">
+          <ThemeToggle mode={mode} onToggle={toggleMode} />
+          <span className="w-px h-5 bg-white/10" />
+          <button onClick={nextTheme} aria-label={`Accent: ${theme}. Click to change`} title={`Accent color: ${theme}`} className="flex items-center gap-2 pl-2 pr-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.5)] transition-all cursor-pointer">
+            <Palette className="w-4 h-4 ac-text" />
+            <span className="w-2.5 h-2.5 rounded-full ac-bg" />
+          </button>
+        </div>
+
         <MobileDock active={section} />
 
         {activeProject && (
@@ -245,7 +266,7 @@ export default function App() {
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-medium ac-text mb-1">{activeProject.label}</p>
-                  <h3 className="font-sans text-xl font-semibold tracking-tight text-slate-50">{activeProject.title}</h3>
+                  <h3 style={TITLE_STYLE} className="text-xl text-slate-50">{activeProject.title}</h3>
                 </div>
                 <button onClick={() => setActiveProject(null)} aria-label="Close" className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-white/10 text-slate-400 hover:text-slate-100 cursor-pointer"><X className="w-4 h-4" /></button>
               </div>
