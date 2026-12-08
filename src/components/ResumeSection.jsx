@@ -1,7 +1,9 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { GraduationCap, Code2, User, Printer, ArrowUpRight, MapPin, ExternalLink } from 'lucide-react';
+import { GraduationCap, Code2, User, Printer, ArrowUpRight, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { Reveal, Magnetic, TiltCard } from './Effects';
+import { TechTile } from './TechLogo';
+import SocialLinks from './SocialLinks';
 
 /* How far the viewer has scrolled through an element (0 → 1) */
 function useScrollFill(ref) {
@@ -93,17 +95,10 @@ function SkillGroups() {
           <TiltCard max={3} className="p-7 md:p-10">
             <div className="flex items-baseline justify-between gap-4 mb-6">
               <h4 className="text-xl md:text-2xl font-semibold tracking-tight text-slate-50">{group}</h4>
-              <span className="font-mono text-xs text-slate-500">{String(items.length).padStart(2, '0')} items</span>
+              <span className="font-mono text-xs text-slate-500">{String(items.length).padStart(2, '0')}</span>
             </div>
-            <div className="flex flex-wrap gap-3">
-              {items.map((s) => (
-                <span
-                  key={s}
-                  className="px-4 py-2.5 rounded-xl text-sm md:text-base font-mono bg-[#0E1118] text-slate-200 border border-white/[0.08] transition-all duration-200 hover:-translate-y-1 hover:-rotate-1 hover:border-[rgb(var(--ac)/0.6)] hover:text-[rgb(var(--ac))] cursor-default"
-                >
-                  {s}
-                </span>
-              ))}
+            <div className="flex flex-wrap gap-4 pt-6">
+              {items.map((s) => <TechTile key={s} name={s} size={38} />)}
             </div>
           </TiltCard>
         </Reveal>
@@ -161,7 +156,7 @@ export default function ResumeSection() {
         <EducationTimeline />
       </Chapter>
 
-      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving. Hover the tags.">
+      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving. Hover or tap a logo to see its name.">
         <SkillGroups />
       </Chapter>
 
@@ -177,19 +172,11 @@ export default function ResumeSection() {
             <p className="font-mono text-xs uppercase tracking-widest ac-text mb-4">Open to internship &amp; collaboration</p>
             <h3 className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-50 leading-tight">
               Let’s build something{' '}
-              <span className="font-serif italic font-normal ac-text">together.</span>
+              <span className="font-serif italic font-normal ac-text">worth shipping.</span>
             </h3>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-              <Magnetic
-                href={PROFILE.github}
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl ac-bg text-slate-950 font-medium text-sm"
-                style={{ boxShadow: '0 10px 30px -10px rgb(var(--ac) / .6)' }}
-              >
-                <span>See my code on GitHub</span>
-                <ExternalLink className="w-4 h-4" />
-              </Magnetic>
+            <p className="mt-9 text-sm text-slate-400">Find me here</p>
+            <SocialLinks size="lg" className="mt-4 justify-center flex-wrap" />
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Magnetic
                 onClick={() => window.print()}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#13161F] border border-white/10 text-sm font-medium cursor-pointer hover:border-[rgb(var(--ac)/0.4)]"
