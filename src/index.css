@@ -152,10 +152,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 2; }
 
-/* ===================================================================
-   LIGHT MODE  (applied when <html data-theme="light">)
-   Your components use fixed dark hex colors, so we remap them here.
-   =================================================================== */
+
 [data-theme="light"] {
   color-scheme: light;
   /* Tailwind v4 color variables: white/xx tints become dark tints,
@@ -168,7 +165,8 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
   --color-slate-400: #475569;
   --color-slate-500: #64748b;
   --color-slate-600: #64748b;
-  --color-slate-950: #ffffff; /* text on accent-colored buttons */
+  --color-slate-950: #ffffff; 
+  /* text on accent-colored buttons */
 }
 
 html[data-theme="light"],
@@ -206,3 +204,7 @@ html[data-theme="light"] body { background: #f4f6fb; }
 [data-theme="light"] .kbd { border-color: rgb(15 23 42 / 0.15); color: #64748b; }
 [data-theme="light"] .orbit-chip { background: rgb(255 255 255 / 0.92); }
 [data-theme="light"] .ac-glow { background: radial-gradient(circle, rgb(var(--ac) / 0.3), transparent 70%); }
+
+/* ---------- Black logos (GitHub) turn white on dark ---------- */
+.logo-mono { filter: invert(1); }
+[data-theme="light"] .logo-mono { filter: none; }
