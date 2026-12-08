@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
+import { TechLogo } from './TechLogo';
 
 export default function TechSphere3D({ skills }) {
   const [rot, setRot] = useState({ x: 0.25, y: 0.4 });
@@ -92,13 +93,13 @@ export default function TechSphere3D({ skills }) {
                 opacity: opacity.toFixed(2),
                 zIndex: Math.round(depth * 40)
               }}
-              className={`absolute px-3 py-1 rounded-full font-mono text-xs font-medium border transition-colors ${
+              className={`absolute w-12 h-12 rounded-2xl flex items-center justify-center border transition-colors ${
                 depth > 0.72
-                  ? 'bg-[#13161F] border-[rgb(var(--ac)/0.6)] ac-text shadow-lg'
-                  : 'bg-[#0E1118]/90 border-white/10 text-slate-300'
+                  ? 'bg-[#13161F] border-[rgb(var(--ac)/0.6)] shadow-lg'
+                  : 'bg-[#0E1118]/90 border-white/10'
               }`}
             >
-              {t.label}
+              <TechLogo name={t.label} size={24} />
             </span>
           );
         })}
