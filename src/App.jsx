@@ -6,6 +6,8 @@ import {
 import { PROFILE, PROJECTS, TOUR_TAKEAWAYS, TOUR_PHOTOS, THEMES } from './data/portfolioData';
 import PrintableCV from './components/PrintableCV';
 import ResumeSection from './components/ResumeSection';
+import SocialLinks from './components/SocialLinks';
+import { TechChips } from './components/TechLogo';
 import { IntroLoader, MobileDock, ThemeToggle, useThemeMode, LIGHT_THEMES } from './components/Extras';
 import TiltPortrait from './components/TiltPortrait';
 import TechSphere3D from './components/TechSphere3D';
@@ -112,10 +114,7 @@ export default function App() {
               <button onClick={nextTheme} aria-label={`Accent: ${theme}. Click to change`} title={`Accent: ${theme}`} className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.5)] transition-all cursor-pointer">
                 <Palette className="w-4 h-4 ac-text" />
               </button>
-              <a href={PROFILE.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.4)] transition-all">
-                <GithubIcon className="w-3.5 h-3.5 ac-text" />
-                <span className="hidden sm:inline">{PROFILE.githubHandle}</span>
-              </a>
+              <SocialLinks size="sm" tip="bottom" className="hidden md:flex" />
             </div>
           </div>
         </header>
@@ -157,10 +156,7 @@ export default function App() {
                   <p className="text-xs uppercase tracking-widest ac-text mb-2 flex items-center gap-1.5"><FolderGit2 className="w-3.5 h-3.5" />Projects</p>
                   <h2 className="text-2xl sm:text-3xl font-semibold text-slate-100">Software &amp; Academic Projects</h2>
                 </div>
-                <a href={PROFILE.github} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-[rgb(var(--ac))] transition-colors">
-                  <span>All repositories on GitHub ({PROFILE.githubHandle})</span>
-                  <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </a>
+                
               </div>
               <div className="flex flex-wrap gap-2 mb-8">
                 {cats.map((c) => (
@@ -188,7 +184,7 @@ export default function App() {
                         <p className="text-sm text-slate-400 leading-relaxed mb-5">{project.summary}</p>
                       </div>
                       <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.05]">
-                        {project.tech.map((t) => <span key={t} className="chip">{t}</span>)}
+                        <TechChips list={project.tech} />
                       </div>
                     </div>
                   </TiltCard>
@@ -237,9 +233,7 @@ export default function App() {
         <footer className="relative z-10 border-t border-white/[0.06] pt-8 pb-28 sm:pb-8 mt-8 text-xs text-slate-500">
           <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
             <p>© {new Date().getFullYear()} Christe Mae Castillon • BSIT, Holy Cross of Davao College</p>
-            <a href={PROFILE.github} target="_blank" rel="noreferrer" className="text-slate-400 hover:text-[rgb(var(--ac))] transition-colors inline-flex items-center gap-1.5">
-              <GithubIcon className="w-3.5 h-3.5" /><span>github.com/loure01</span>
-            </a>
+            <SocialLinks size="sm" />
           </div>
         </footer>
 
@@ -266,7 +260,7 @@ export default function App() {
                   ))}
                 </ul>
               </div>
-              <div className="flex flex-wrap gap-2">{activeProject.tech.map((t) => <span key={t} className="chip">{t}</span>)}</div>
+              <TechChips list={activeProject.tech} size={26} />
               <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between gap-3">
                 <div className="flex gap-2">
                   {[-1, 1].map((d) => (
