@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@layer base {
+  body, h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+  body {
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+.font-sans {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+.font-serif {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono,
+.chip,
+.orbit-chip,
+.kbd {
+  font-family: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+html, body { background: #0B0D12; }
+
+.ac-text { color: rgb(var(--ac)); }
+.ac-bg { background: rgb(var(--ac)); }
+.ac-border { border-color: rgb(var(--ac) / 0.7); }
+.ac-glow { background: radial-gradient(circle, rgb(var(--ac) / 0.55), transparent 70%); }
+
+.card-surface {
+  background: #13161F;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.card-surface:hover {
+  border-color: rgb(var(--ac) / 0.4);
+  box-shadow: 0 18px 40px -18px rgb(var(--ac) / 0.25);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+
+.magnetic { transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, border-color 0.2s; }
+
+.orbit { animation: spin3d 18s linear infinite; }
+.group:hover .orbit, .orbit:focus-within { animation-play-state: paused; }
+@keyframes spin3d { to { transform: rotateY(360deg); } }
+
+.orbit-chip {
+  position: absolute; left: 50%; top: 50%; width: 76px; margin: -12px 0 0 -38px;
+  text-align: center; padding: 4px 0; border-radius: 9999px; font-size: 11px; font-weight: 600;
+  background: #0B0D12d9; border: 1px solid rgb(var(--ac) / 0.5); color: rgb(var(--ac));
+  backface-visibility: hidden; box-shadow: 0 0 18px -4px rgb(var(--ac) / 0.6);
+}
+
+.caret {
+  display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -0.12em;
+  background: rgb(var(--ac)); animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+.marquee { display: flex; gap: 0.75rem; width: max-content; animation: marq 32s linear infinite; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@keyframes marq { to { transform: translateX(-50%); } }
+
+.pop { animation: pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes pop { from { opacity: 0; transform: scale(0.94) translateY(8px); } }
+
+.fade-img { animation: fi 0.35s ease; }
+@keyframes fi { from { opacity: 0; } }
+
+.bar-run { animation: run 2.8s linear forwards; }
+@keyframes run { from { width: 0; } to { width: 100%; } }
+
+.nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); padding: 0.6rem;
+  border-radius: 9999px; background: #0B0D12b3; border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.2s, border-color 0.2s; cursor: pointer;
+}
+.nav-btn:hover { border-color: rgb(var(--ac)); background: rgb(var(--ac) / 0.2); }
+
+.icon-btn {
+  padding: 0.5rem; border-radius: 9999px; background: #0B0D12b3;
+  border: 1px solid rgba(255, 255, 255, 0.12); cursor: pointer;
+}
+.icon-btn:hover { border-color: rgb(var(--ac)); }
+
+.kbd { font-size: 10px; padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.12); color: #94a3b8; }
+
+.pill {
+  padding: 0.375rem 0.875rem; border-radius: 9999px; font-size: 12px; font-weight: 500;
+  transition: all 0.2s; border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #13161F; color: #94a3b8; cursor: pointer;
+}
+.pill:hover { color: #e2e8f0; border-color: rgb(var(--ac) / 0.4); }
+.pill.on { background: rgb(var(--ac)); color: #0B0D12; border-color: transparent; box-shadow: 0 6px 18px -6px rgb(var(--ac) / 0.6); }
+
+.chip {
+  padding: 0.375rem 0.75rem; border-radius: 0.5rem; font-size: 12px; font-weight: 500;
+  background: #0E1118; border: 1px solid rgba(255, 255, 255, 0.07); transition: all 0.2s; cursor: default;
+}
+.chip:hover { transform: translateY(-3px) rotate(-1.5deg); border-color: rgb(var(--ac) / 0.6); color: rgb(var(--ac)); }
+
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid rgb(var(--ac)); outline-offset: 2px; }
+
+@media (pointer: fine) { body { cursor: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .orbit, .marquee, .caret { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+@page { size: auto; margin: 0.45in 0.5in; }
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+.tilt-3d { transform-style: preserve-3d; }
+.tilt-pop { transform: translateZ(26px); transform-style: preserve-3d; }
+
+
+/* ---------- Intro animation keyframes ---------- */
+@keyframes introUp {
+  from { opacity: 0; transform: translateY(24px) rotateX(-45deg); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes introPop {
+  from { opacity: 0; transform: scale(1.25); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Circular light/dark wipe ---------- */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* ===================================================================
+   LIGHT MODE  (applied when <html data-theme="light">)
+   Your components use fixed dark hex colors, so we remap them here.
+   =================================================================== */
+[data-theme="light"] {
+  color-scheme: light;
+  /* Tailwind v4 color variables: white/xx tints become dark tints,
+     and the slate text scale flips to dark text. */
+  --color-white: #0f172a;
+  --color-slate-50: #0f172a;
+  --color-slate-100: #0f172a;
+  --color-slate-200: #1e293b;
+  --color-slate-300: #334155;
+  --color-slate-400: #475569;
+  --color-slate-500: #64748b;
+  --color-slate-600: #64748b;
+  --color-slate-950: #ffffff; /* text on accent-colored buttons */
+}
+
+html[data-theme="light"],
+html[data-theme="light"] body { background: #f4f6fb; }
+
+/* page + surfaces */
+[data-theme="light"] [class*="bg-[#0B0D12]"] { background-color: #f4f6fb; }
+[data-theme="light"] [class*="bg-[#0B0D12]/"] { background-color: rgb(244 246 251 / 0.85); }
+[data-theme="light"] [class*="bg-[#13161F]"] { background-color: #ffffff; }
+[data-theme="light"] [class*="bg-[#0E1118]"],
+[data-theme="light"] [class*="bg-[#10131C]"],
+[data-theme="light"] [class*="bg-[#11141D]"],
+[data-theme="light"] [class*="bg-[#090B10]"] { background-color: #eef1f8; }
+
+/* image caption gradients: flip to light so dark text stays readable */
+[data-theme="light"] [class*="from-[#0B0D12]"] { --tw-gradient-from: rgb(244 246 251 / 0.95); }
+[data-theme="light"] [class*="via-[#0B0D12]"]  { --tw-gradient-via: rgb(244 246 251 / 0.75); }
+
+/* custom components from index.css */
+[data-theme="light"] .card-surface {
+  background: #ffffff;
+  border-color: rgb(15 23 42 / 0.08);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+}
+[data-theme="light"] .card-surface:hover {
+  border-color: rgb(var(--ac) / 0.45);
+  box-shadow: 0 18px 40px -18px rgb(var(--ac) / 0.35);
+}
+[data-theme="light"] .pill { background: #ffffff; border-color: rgb(15 23 42 / 0.1); color: #475569; }
+[data-theme="light"] .pill:hover { color: #0f172a; border-color: rgb(var(--ac) / 0.5); }
+[data-theme="light"] .pill.on { background: rgb(var(--ac)); color: #ffffff; border-color: transparent; }
+[data-theme="light"] .chip { background: #eef1f8; border-color: rgb(15 23 42 / 0.08); color: #1e293b; }
+[data-theme="light"] .nav-btn,
+[data-theme="light"] .icon-btn { background: rgb(255 255 255 / 0.9); border-color: rgb(15 23 42 / 0.15); color: #0f172a; }
+[data-theme="light"] .kbd { border-color: rgb(15 23 42 / 0.15); color: #64748b; }
+[data-theme="light"] .orbit-chip { background: rgb(255 255 255 / 0.92); }
+[data-theme="light"] .ac-glow { background: radial-gradient(circle, rgb(var(--ac) / 0.3), transparent 70%); }
