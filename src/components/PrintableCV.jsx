@@ -94,7 +94,7 @@ export default function PrintableCV() {
           </h2>
           <p className="text-xs font-bold text-slate-900">HCDC BSIT Cebu Educational Tour</p>
           <p className="text-[11px] text-slate-700 mt-0.5 leading-relaxed">
-            Completed technical visits and industry briefings at Mata Technologies Inc. (VR &amp; 360° mapping), Mariosoft Solutions, Sansan Global Development, Cubeworks, and Rivan IT Cebu.
+            Completed technical visits and industry briefings at Mata Technologies Inc. (VR &amp; 360° mapping), Mariosoft Solutions, Sansan Global Development, Cubeworks, and Rivan IT npmu.
           </p>
         </section>
 

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { flushSync } from 'react-dom';
-import { Sun, Moon, Home, FolderGit2, Camera, User } from 'lucide-react';
+import { Sun, Moon, Home, FolderGit2, Camera, BookOpen, User } from 'lucide-react';
 
 /* Darker accents so colored text stays readable on a white background */
 export const LIGHT_THEMES = {
@@ -76,6 +76,7 @@ const DOCK_ITEMS = [
   { id: 'top', label: 'Home', Icon: Home },
   { id: 'projects', label: 'Projects', Icon: FolderGit2 },
   { id: 'tour', label: 'Tour', Icon: Camera },
+  { id: 'journal', label: 'Journal', Icon: BookOpen },
   { id: 'resume', label: 'CV', Icon: User }
 ];
 
@@ -225,7 +226,7 @@ export function IntroLoader({ name, portrait, accent = '129 140 248' }) {
             ))}
           </h1>
           <p className="mt-3 font-mono text-xs tracking-widest uppercase" style={{ color: ac, animation: 'introUp .6s ease 1.1s both' }}>
-            BSIT • Full-Stack Developer
+            BSIT Student • Holy Cross of Davao College
           </p>
         </div>
 

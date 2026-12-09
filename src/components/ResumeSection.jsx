@@ -1,9 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react';
-import { GraduationCap, Code2, User, Printer, ArrowUpRight, MapPin } from 'lucide-react';
+import { GraduationCap, Code2, User, Printer, ArrowUpRight, MapPin, Award } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import { Reveal, Magnetic, TiltCard } from './Effects';
 import { TechTile } from './TechLogo';
 import SocialLinks from './SocialLinks';
+import Certificates from './Certificates';
 
 /* How far the viewer has scrolled through an element (0 → 1) */
 function useScrollFill(ref) {
@@ -55,32 +56,58 @@ function EducationTimeline() {
   const list = PROFILE.education;
 
   return (
-    <div ref={ref} className="relative pl-10 md:pl-14">
-      <span className="absolute left-[11px] md:left-[15px] top-2 bottom-2 w-px bg-white/10" />
+    <div ref={ref} className="relative">
+      {/* hairline + scroll-filled line (aligned with the dot column) */}
+      <span className="absolute top-3 bottom-3 w-px bg-white/10 left-[11.5px] sm:left-[calc(9rem+27.5px)]" />
       <span
-        className="absolute left-[11px] md:left-[15px] top-2 w-px ac-bg"
-        style={{ height: `calc((100% - 1rem) * ${p})`, boxShadow: '0 0 12px rgb(var(--ac))' }}
+        className="absolute top-3 w-px ac-bg left-[11.5px] sm:left-[calc(9rem+27.5px)]"
+        style={{ height: `calc((100% - 1.5rem) * ${p})` }}
       />
+
       {list.map((edu, i) => {
         const on = p > i / list.length + 0.02;
+        const [from, to] = edu.period.split(/\s*[–-]\s*/);
         const current = /present/i.test(edu.period);
         return (
-          <Reveal key={i} delay={i * 80}>
-            <div className="relative pb-14 last:pb-0">
-              <span
-                className={`absolute -left-10 md:-left-14 top-2 w-6 h-6 md:w-8 md:h-8 rounded-full border-2 transition-all duration-500 ${
-                  on ? 'ac-bg border-transparent scale-110' : 'bg-[#0B0D12] border-white/20'
-                } ${current && on ? 'animate-pulse' : ''}`}
-              />
-              <TiltCard max={3} className="p-7 md:p-10">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-medium bg-white/[0.06] ac-text">{edu.period}</span>
-                <h4 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight text-slate-50 leading-snug">{edu.degree}</h4>
-                <p className="mt-2 text-lg text-slate-300">{edu.institution}</p>
-                <p className="mt-1 text-sm text-slate-500 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{edu.location}</p>
-                <p className="mt-5 text-base text-slate-400 leading-relaxed">{edu.highlights}</p>
-              </TiltCard>
+          <div
+            key={i}
+            className="group grid grid-cols-[24px_1fr] sm:grid-cols-[9rem_24px_1fr] gap-x-4 pb-14 last:pb-0 transition-all duration-700"
+            style={{ opacity: on ? 1 : 0.4, transform: on ? 'none' : 'translateY(10px)' }}
+          >
+            {/* years */}
+            <div className="hidden sm:block text-right pt-0.5">
+              <p className="text-2xl font-semibold tracking-tight text-slate-100">{from}</p>
+              <p className="mt-0.5 text-xs font-mono uppercase tracking-wider text-slate-500">
+                {current ? 'to present' : `to ${to}`}
+              </p>
             </div>
-          </Reveal>
+
+            {/* dot */}
+            <div className="flex justify-center pt-2">
+              <span
+                className={`block w-3 h-3 rounded-full transition-all duration-500 ${
+                  on ? 'ac-bg ring-4 ring-[rgb(var(--ac)/0.2)]' : 'bg-[#0B0D12] border border-white/25'
+                }`}
+              />
+            </div>
+
+            {/* details */}
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="sm:hidden text-xs font-mono ac-text">{edu.period}</span>
+                {edu.level && <span className="text-[11px] uppercase tracking-[0.18em] ac-text">{edu.level}</span>}
+                {current && (
+                  <span className="text-[11px] px-2 py-0.5 rounded-full border border-[rgb(var(--ac)/0.4)] text-slate-300">Currently studying</span>
+                )}
+              </div>
+              <h4 className="mt-2 text-xl md:text-2xl font-semibold tracking-tight text-slate-50 leading-snug">{edu.institution}</h4>
+              {edu.program && <p className="mt-1 text-base text-slate-300">{edu.program}</p>}
+              <p className="mt-2 text-sm text-slate-500 flex items-start gap-1.5 max-w-prose">
+                <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0" />{edu.location}
+              </p>
+              {edu.highlights && <p className="mt-3 text-sm text-slate-400 leading-relaxed max-w-prose">{edu.highlights}</p>}
+            </div>
+          </div>
         );
       })}
     </div>
@@ -152,16 +179,20 @@ export default function ResumeSection() {
         </div>
       </Reveal>
 
-      <Chapter no="01" icon={GraduationCap} kicker="Academic Background" title="Where I’m learning." blurb="Here's a quick look at my academic journey and the institutions that shaped my skills.">
+      <Chapter no="01" icon={GraduationCap} kicker="Academic Background" title="Where I’ve studied." blurb="From elementary to college. The timeline fills in as you scroll, newest first.">
         <EducationTimeline />
       </Chapter>
 
-      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving.">
+      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving. Hover or tap a logo to see its name.">
         <SkillGroups />
       </Chapter>
 
-      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Everything you need to know about me.">
+      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Everything on one page, with no tiny boxes to squint at.">
         <BiodataList />
+      </Chapter>
+
+      <Chapter no="04" icon={Award} kicker="Certificate" title="Proof of the journey." blurb="Our certificate from the HCDC Cebu Educational Tour. ">
+        <Certificates />
       </Chapter>
 
       {/* Closing call-to-action */}
@@ -172,7 +203,7 @@ export default function ResumeSection() {
             <p className="font-mono text-xs uppercase tracking-widest ac-text mb-4">Open to internship &amp; collaboration</p>
             <h3 className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-50 leading-tight">
               Let’s build something{' '}
-              <span className="font-serif italic font-normal ac-text">together.</span>
+              <span className="font-serif italic font-normal ac-text">worth shipping.</span>
             </h3>
             <p className="mt-9 text-sm text-slate-400">Find me here</p>
             <SocialLinks size="lg" className="mt-4 justify-center flex-wrap" />

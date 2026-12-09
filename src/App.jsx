@@ -6,6 +6,7 @@ import {
 import { PROFILE, PROJECTS, TOUR_TAKEAWAYS, TOUR_PHOTOS, THEMES } from './data/portfolioData';
 import PrintableCV from './components/PrintableCV';
 import ResumeSection from './components/ResumeSection';
+import JournalSection from './components/JournalSection';
 import SocialLinks from './components/SocialLinks';
 import { TechChips } from './components/TechLogo';
 import { IntroLoader, MobileDock, ThemeToggle, useThemeMode, LIGHT_THEMES } from './components/Extras';
@@ -13,7 +14,7 @@ import TiltPortrait from './components/TiltPortrait';
 import TechSphere3D from './components/TechSphere3D';
 import { ScatteredTourDeck, Lightbox } from './components/ScatteredTourDeck';
 import {
-  useTypewriter, Reveal, NavAvatar, Magnetic, TiltCard, ParticleField, CursorFollower
+  Reveal, NavAvatar, Magnetic, TiltCard, ParticleField, CursorFollower
 } from './components/Effects';
 
 function GithubIcon({ className = 'w-4 h-4' }) {
@@ -46,7 +47,6 @@ export default function App() {
   const [section, setSection] = useState('top');
   const [mouse, setMouse] = useState({ x: -500, y: -500 });
 
-  const role = useTypewriter(['clean software.', 'Android apps in Kotlin.', 'full-stack PHP systems.', 'thoughtful interfaces.']);
 
   const days = ['All', 'Day 1', 'Day 2', 'Day 3', 'Free Time'];
   const activeTakeaway = TOUR_TAKEAWAYS.find((t) => t.id === takeaway) || TOUR_TAKEAWAYS[0];
@@ -77,7 +77,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const ids = ['top', 'projects', 'tour', 'resume'];
+    const ids = ['top', 'projects', 'tour', 'journal', 'resume'];
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setSection(e.target.id)), { rootMargin: '-40% 0px -55% 0px' });
     ids.forEach((id) => document.getElementById(id) && io.observe(document.getElementById(id)));
     return () => io.disconnect();
@@ -85,7 +85,7 @@ export default function App() {
 
   const nextTheme = () => { const k = Object.keys(THEMES); setTheme(k[(k.indexOf(theme) + 1) % k.length]); };
 
-  const navItems = [['projects', 'Projects'], ['tour', 'Cebu Tour'], ['resume', 'CV & Biodata']];
+  const navItems = [['projects', 'Projects'], ['tour', 'Cebu Tour'], ['journal', 'Journal'], ['resume', 'CV & Biodata']];
 
   return (
     <div style={{ '--ac': accent }} className="min-h-screen bg-[#0B0D12] text-slate-200 selection:bg-[rgb(var(--ac)/0.3)] relative overflow-x-clip print:bg-white print:text-slate-900 print:overflow-visible">
@@ -135,12 +135,23 @@ export default function App() {
           <section className="py-16 md:py-24 border-b border-white/[0.06]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-14 items-center">
               <div className="md:col-span-7 space-y-6">
-                <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-slate-50 leading-[1.15]">
-                  Hi, I’m Christe! I build{' '}
-                  <span className="font-serif italic font-normal ac-text whitespace-nowrap sm:whitespace-normal">
-                    {role}<span className="caret" />
-                  </span>
-                </h1>
+                <div>
+                  <p className="flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] ac-text">
+                    <span className="h-px w-8 ac-bg opacity-70" />
+                    BSIT Student
+                  </p>
+                  <h1 className="mt-5 text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.02] text-slate-50">
+                    Christe Mae
+                    <br />
+                    <span className="bg-gradient-to-r from-slate-50 from-30% to-[rgb(var(--ac))] bg-clip-text text-transparent">
+                      Castillon
+                    </span>
+                  </h1>
+                  <p className="mt-5 flex items-center gap-1.5 text-sm text-slate-500">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Davao City, Philippines
+                  </p>
+                </div>
                 <p className="text-base text-slate-400 leading-relaxed max-w-xl">{PROFILE.bio}</p>
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Magnetic href="#projects" className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl ac-bg text-slate-950 font-medium text-sm shadow-lg" style={{ boxShadow: '0 10px 30px -10px rgb(var(--ac) / .6)' }}>
@@ -210,7 +221,7 @@ export default function App() {
                 <div>
                   <p className="text-xs uppercase tracking-widest ac-text mb-2 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />Industry Immersion</p>
                   <h2 className="text-2xl sm:text-3xl font-semibold text-slate-100">HCDC Cebu Educational Tour</h2>
-                  <p className="text-sm text-slate-400 mt-1">Here's a look at the highlights from our educational tour.</p>
+                  <p className="text-sm text-slate-400 mt-1">Hover any card to reveal the full photograph, or click to inspect in fullscreen.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {days.map((d) => (
@@ -237,6 +248,8 @@ export default function App() {
 
             <ScatteredTourDeck key={selectedDay + takeaway} photos={filteredPhotos} onOpen={setPhotoIdx} />
           </section>
+
+          <JournalSection />
 
           <ResumeSection />
         </main>
