@@ -140,7 +140,7 @@ export const TOUR_TAKEAWAYS = [
   { id: 'sansan', label: 'Global Cloud SaaS @ Sansan', company: 'Sansan', summary: 'Agile engineering culture and scalable cloud contact-management infrastructure.' },
   { id: 'cubeworks', label: 'Digital Operations @ Cubeworks', company: 'Cubeworks', summary: 'Modern workspace systems and operational tech workflows.' },
   { id: 'rivan', label: 'Network Infrastructure @ Rivan IT', company: 'Rivan', summary: 'Hands-on routing, server hardware, and enterprise networking readiness.' },
-  { id: 'applied', label: 'Simulation & Applied Tech', company: 'Exhibit', summary: 'Scientific visualization at Cebu Planetarium and hardware automation at WATT.' }
+  { id: 'applied', label: 'Simulation & Applied Tech', company: 'Exhibit', summary: 'Scientific visualization at Cebu Planetarium and hardware automation.' }
 ];
 
 const T = (id, day, company, title, location, src, description) => ({
@@ -159,7 +159,7 @@ export const TOUR_PHOTOS = [
   T(8, 'Day 3', 'Rivan', 'Rivan IT — Lab & Systems', 'Cebu City • Technical Training 05', '/images/RIVAN 2.jpg', 'Practical lab walkthrough covering server hardware, routing fundamentals, and industry readiness.'),
   T(9, 'Day 3', 'Rivan', 'Rivan IT — Cohort Session', 'Cebu City • Technical Training 05', '/images/RIVAN 3.jpg', 'Technical training wrap-up and IT career readiness session with Rivan IT instructors.'),
   T(10, 'Day 3', 'Exhibit', 'Cebu Planetarium', 'Cebu City • Educational Immersion', '/images/PLANETARIUM.jpg', 'Interactive astronomy and visualization session exploring projection technology and scientific simulation.'),
-  T(11, 'Day 3', 'Exhibit', 'WATT (World of Technology)', 'Cebu City • Tech Exhibit', '/images/WATT.jpg', 'Showcasing applied electronics, automation, and emerging hardware-software integrations.'),
+  T(11, 'Day 3', 'Exhibit', 'WATT (World of Adventure Travels and Tour)', 'Cebu City • Tech Exhibit', '/images/WATT.jpg', 'Showcasing applied electronics, automation, and emerging hardware-software integrations.'),
   T(12, 'Free Time', 'Leisure', 'Touchdown in Cebu', 'Cebu City • Arrival', '/images/CEBU.jpg', 'Just landed in Cebu City, the start of the HCDC BSIT educational tour.'),
   T(13, 'Free Time', 'Leisure', 'Cebu Tour — Group Highlights', 'Cebu City • Cultural & Leisure', '/images/CEBU 2.jpg', 'Batch moments across Cebu between company visits and cultural stops.'),
   T(14, 'Free Time', 'Leisure', 'Anjo World Theme Park', 'Minglanilla, Cebu • Cultural & Leisure', '/images/FREE TIME.jpg', 'Batch camaraderie and unwinding after three days of intensive IT company visits across Cebu.'),
@@ -221,7 +221,7 @@ export const JOURNAL = [
   },
   {
     day: 'Day 3',
-    headline: 'Rivan IT Cebu, Cebu Planetarium & WATT',
+    headline: 'Rivan IT Cebu & Cebu Planetarium',
     stops: [
       {
         name: 'Rivan IT Cebu',
@@ -240,21 +240,12 @@ export const JOURNAL = [
           'I saw how astronomy and science are shown through projection technology and simulations.',
           'It showed me that technology is not only for apps and websites, it can also help people see space.'
         ]
-      },
-      {
-        name: 'WATT (World of Technology)',
-        place: 'Cebu City • Tech Exhibit',
-        photos: [11],
-        story: [
-          'I saw electronics, automation, and gadgets that mix hardware and software.',
-          'It reminded me that code can also make real machines work.'
-        ]
       }
     ]
   },
   {
     day: 'Free Time',
-    headline: 'Landing in Cebu & leisure stops',
+    headline: 'Landing in Cebu, leisure stops & the last stop',
     stops: [
       {
         name: 'Touchdown in Cebu',
@@ -269,10 +260,13 @@ export const JOURNAL = [
         story: ['After three busy days of company visits, we finally got to relax with the batch. It was a fun way to end the trip together.']
       },
       {
-        name: 'Evening Wrap-Up',
-        place: 'Cebu • Cultural & Leisure',
-        photos: [16],
-        story: ['These were our last moments in Cebu before heading back to Davao City. I left with new knowledge and a lot of ideas for my own projects.']
+        name: 'WATT (World of Adventure Travels and Tour)',
+        place: 'Cebu City • Last Stop Before the Airport',
+        photos: [11],
+        story: [
+          'This was our last stop before we headed to the airport.',
+          'I saw electronics, automation, and gadgets that mix hardware and software. It reminded me that code can also make real machines work, and I left Cebu with a lot of ideas for my own projects.'
+        ]
       }
     ]
   }
