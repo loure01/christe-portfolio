@@ -179,15 +179,15 @@ export default function ResumeSection() {
         </div>
       </Reveal>
 
-      <Chapter no="01" icon={GraduationCap} kicker="Academic Background" title="Where I’ve studied." blurb="From elementary to college. The timeline fills in as you scroll, newest first.">
+      <Chapter no="01" icon={GraduationCap} kicker="Academic Background" title="Educational Background." blurb="Everything about my academic journey.">
         <EducationTimeline />
       </Chapter>
 
-      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Frontend, backend, mobile, and the everyday tools that keep it all moving. Hover or tap a logo to see its name.">
+      <Chapter no="02" icon={Code2} kicker="Technical Stack" title="What I build with." blurb="Here are the tools I have used to build my projects, and the ones I am currently learning.">
         <SkillGroups />
       </Chapter>
 
-      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Everything on one page, with no tiny boxes to squint at.">
+      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Here's a quick overview of my personal information, including my contact details and social media links.">
         <BiodataList />
       </Chapter>
 
@@ -203,7 +203,7 @@ export default function ResumeSection() {
             <p className="font-mono text-xs uppercase tracking-widest ac-text mb-4">Open to internship &amp; collaboration</p>
             <h3 className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-50 leading-tight">
               Let’s build something{' '}
-              <span className="font-serif italic font-normal ac-text">worth shipping.</span>
+              <span className="font-serif italic font-normal ac-text">together.</span>
             </h3>
             <p className="mt-9 text-sm text-slate-400">Find me here</p>
             <SocialLinks size="lg" className="mt-4 justify-center flex-wrap" />
