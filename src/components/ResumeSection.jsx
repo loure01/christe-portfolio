@@ -187,7 +187,7 @@ export default function ResumeSection() {
         <SkillGroups />
       </Chapter>
 
-      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Here's a quick overview of my personal information, including my contact details and social media links.">
+      <Chapter no="03" icon={User} kicker="Personal Biodata" title="The quick facts." blurb="Here's a quick overview of my personal information, including my contact details.">
         <BiodataList />
       </Chapter>
 

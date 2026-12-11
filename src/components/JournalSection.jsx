@@ -74,7 +74,7 @@ export default function JournalSection() {
             <BookOpen className="w-3.5 h-3.5" />Tour Journal
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-50">Our Cebu journal</h2>
-          <p className="text-sm text-slate-400 mt-2 max-w-xl">My notes from each day of the HCDC Cebu Educational Tour. Just keep scrolling.</p>
+          <p className="text-sm text-slate-400 mt-2 max-w-xl">My notes from each day of the HCDC Cebu Educational Tour.</p>
         </div>
       </Reveal>
 

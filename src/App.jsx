@@ -218,7 +218,7 @@ export default function App() {
                 <div>
                   <p className="text-xs uppercase tracking-widest ac-text mb-2 flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />Industry Immersion</p>
                   <h2 className="text-2xl sm:text-3xl font-semibold text-slate-100">HCDC Cebu Educational Tour</h2>
-                  <p className="text-sm text-slate-400 mt-1">Hover any card to reveal the full photograph, or click to inspect in fullscreen.</p>
+                  <p className="text-sm text-slate-400 mt-1">Here's all of our photos from the tour.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {days.map((d) => (
