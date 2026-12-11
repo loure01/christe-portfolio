@@ -105,10 +105,7 @@ export default function App() {
 
         <header className="sticky top-0 z-40 bg-[#0B0D12]/80 backdrop-blur-xl border-b border-white/[0.06]">
           <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-            <a href="#top" className="text-sm font-semibold tracking-tight text-slate-100 flex items-center gap-2">
-              <NavAvatar src={PROFILE.portrait} name={PROFILE.name} />
-              Christe Mae Castillon
-            </a>
+        
 
             <nav className="hidden sm:flex items-center gap-1 text-xs font-medium relative">
               {navItems.map(([id, label]) => (
