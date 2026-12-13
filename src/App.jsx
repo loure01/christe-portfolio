@@ -81,7 +81,7 @@ export default function App() {
 
   return (
     <div style={{ '--ac': accent }} className="min-h-screen bg-[#0B0D12] text-slate-200 selection:bg-[rgb(var(--ac)/0.3)] relative overflow-x-clip print:bg-white print:text-slate-900 print:overflow-visible">
-      <IntroLoader name={PROFILE.name} portrait={PROFILE.portrait} accent={accent} />
+      <IntroLoader name={PROFILE.name} accent={accent} />
       <PrintableCV />
 
       <div className="print:hidden">
