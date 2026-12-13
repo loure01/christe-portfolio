@@ -2,14 +2,12 @@ import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from
 import { flushSync } from 'react-dom';
 import { Sun, Moon, Home, FolderGit2, Camera, BookOpen, User } from 'lucide-react';
 
-
 export const LIGHT_THEMES = {
   Indigo: '79 70 229',
   Mint: '5 150 105',
   Rose: '225 29 72',
   Amber: '217 119 6'
 };
-
 
 export function useThemeMode() {
   const [mode, setMode] = useState(() => {
@@ -18,7 +16,7 @@ export function useThemeMode() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = mode;
-    try { localStorage.setItem('theme-mode', mode); } catch { /* ignore */ }
+    try { localStorage.setItem('theme-mode', mode); } catch { }
   }, [mode]);
 
   const toggle = useCallback((e) => {
@@ -62,7 +60,6 @@ export function ThemeToggle({ mode, onToggle }) {
     </button>
   );
 }
-
 
 const DOCK_ITEMS = [
   { id: 'top', label: 'Home', Icon: Home },
@@ -127,19 +124,17 @@ export function MobileDock({ active }) {
   );
 }
 
-
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
-export function IntroLoader({ name, portrait, accent = '129 140 248' }) {
+export function IntroLoader({ name, accent = '129 140 248' }) {
   const [phase, setPhase] = useState(() => {
     try {
       if (sessionStorage.getItem('intro-seen')) return 'done';
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done';
-    } catch { /* ignore */ }
+    } catch { }
     return 'run';
   });
   const [pct, setPct] = useState(0);
-  const [imgErr, setImgErr] = useState(false);
 
   useEffect(() => {
     if (phase !== 'run') return;
@@ -161,7 +156,7 @@ export function IntroLoader({ name, portrait, accent = '129 140 248' }) {
     if (phase !== 'exit') return;
     const t = setTimeout(() => {
       document.body.style.overflow = '';
-      try { sessionStorage.setItem('intro-seen', '1'); } catch { /* ignore */ }
+      try { sessionStorage.setItem('intro-seen', '1'); } catch { }
       setPhase('done');
     }, 950);
     return () => clearTimeout(t);
@@ -197,11 +192,12 @@ export function IntroLoader({ name, portrait, accent = '129 140 248' }) {
               strokeDasharray={C} strokeDashoffset={C * (1 - pct / 100)} />
           </svg>
           <div className="absolute inset-[10px] rounded-full overflow-hidden bg-[#13161F] flex items-center justify-center">
-            {!imgErr ? (
-              <img src={portrait} alt="" onError={() => setImgErr(true)} className="w-full h-full object-cover object-top" style={{ animation: 'introPop .8s cubic-bezier(.2,.9,.3,1.2) both' }} />
-            ) : (
-              <span className="text-3xl font-semibold" style={{ color: ac }}>{initials}</span>
-            )}
+            <span
+              className="text-4xl font-semibold tracking-wide"
+              style={{ color: ac, animation: 'introPop .8s cubic-bezier(.2,.9,.3,1.2) both' }}
+            >
+              {initials}
+            </span>
           </div>
         </div>
 

@@ -66,7 +66,7 @@ export const PROJECTS = [
     label: 'Full-Stack Web Application',
     tech: ['PHP', 'MySQL', 'HTML/CSS', 'JavaScript'],
     repo: 'https://github.com/loure01/Clinic-Appointment-System',
-    demo: '',
+    demo: 'https://holyclinic.infinityfreeapp.com/',
     summary: 'Web-based patient scheduling and clinic management platform engineered to streamline appointment booking, patient records, and administrative workflows.',
     details: [
       'Designed normalized relational database schemas in MySQL for patient profiles, doctor schedules, and appointment statuses.',
