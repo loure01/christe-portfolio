@@ -9,12 +9,15 @@ import ResumeSection from './components/ResumeSection';
 import JournalSection from './components/JournalSection';
 import SocialLinks from './components/SocialLinks';
 import { TechChips } from './components/TechLogo';
-import { IntroLoader, MobileDock, ThemeToggle, useThemeMode, LIGHT_THEMES } from './components/Extras';
-import TiltPortrait from './components/TiltPortrait';
+import { MobileDock, ThemeToggle, useThemeMode, LIGHT_THEMES } from './components/Extras';
+import Landing from './components/Landing';
+import StippleBackground from './components/StippleBackground';
 import TechSphere3D from './components/TechSphere3D';
-import { ScatteredTourDeck, Lightbox } from './components/ScatteredTourDeck';
+import PageFx from './components/PageFx';
+import { Lightbox } from './components/ScatteredTourDeck';
+import CylinderCarousel from './components/CylinderCarousel';
 import {
-  Reveal, NavAvatar, Magnetic, TiltCard, ParticleField, CursorFollower
+  Reveal, TiltCard, CursorFollower
 } from './components/Effects';
 
 function GithubIcon({ className = 'w-4 h-4' }) {
@@ -40,12 +43,11 @@ export default function App() {
   const [projFilter, setProjFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
   const [photoIdx, setPhotoIdx] = useState(null);
-  const [theme, setTheme] = useState('Indigo');
+  const [theme, setTheme] = useState(() => Object.keys(THEMES)[0]);
   const [mode, toggleMode] = useThemeMode();
-  const accent = (mode === 'light' ? LIGHT_THEMES : THEMES)[theme];
-  const [progress, setProgress] = useState(0);
+  // never undefined, even if the two theme lists ever get out of sync
+  const accent = (mode === 'light' ? LIGHT_THEMES : THEMES)[theme] || THEMES[theme] || Object.values(THEMES)[0];
   const [section, setSection] = useState('top');
-  const [mouse, setMouse] = useState({ x: -500, y: -500 });
 
 
   const days = ['All', 'Day 1', 'Day 2', 'Day 3', 'Free Time'];
@@ -62,18 +64,11 @@ export default function App() {
   const projects = projFilter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === projFilter);
 
   useEffect(() => {
-    const mv = (e) => setMouse({ x: e.clientX, y: e.clientY });
-    const sc = () => {
-      const h = document.documentElement;
-      setProgress((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100);
-    };
     const kd = (e) => {
       if (e.key === 'Escape') setActiveProject(null);
     };
-    window.addEventListener('mousemove', mv, { passive: true });
-    window.addEventListener('scroll', sc, { passive: true });
     window.addEventListener('keydown', kd);
-    return () => { window.removeEventListener('mousemove', mv); window.removeEventListener('scroll', sc); window.removeEventListener('keydown', kd); };
+    return () => window.removeEventListener('keydown', kd);
   }, []);
 
   useEffect(() => {
@@ -89,19 +84,12 @@ export default function App() {
 
   return (
     <div style={{ '--ac': accent }} className="min-h-screen bg-[#0B0D12] text-slate-200 selection:bg-[rgb(var(--ac)/0.3)] relative overflow-x-clip print:bg-white print:text-slate-900 print:overflow-visible">
-      <IntroLoader name={PROFILE.name} portrait={PROFILE.portrait} accent={THEMES[theme]} />
       <PrintableCV />
 
       <div className="print:hidden">
+        <StippleBackground />
         <CursorFollower />
-        <ParticleField rgb={accent} />
-
-        <div className="fixed top-0 left-0 right-0 h-[3px] z-[60]">
-          <div className="h-full ac-bg" style={{ width: `${progress}%`, boxShadow: '0 0 12px rgb(var(--ac))' }} />
-        </div>
-
-        <div className="pointer-events-none fixed inset-0 z-0"
-          style={{ background: `radial-gradient(650px circle at ${mouse.x}px ${mouse.y}px, rgb(var(--ac) / 0.07), transparent 60%)` }} />
+        <PageFx />
 
         <header className="sticky top-0 z-40 bg-[#0B0D12]/80 backdrop-blur-xl border-b border-white/[0.06]">
           <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
@@ -129,43 +117,10 @@ export default function App() {
         </header>
 
         <main id="top" className="relative z-10 max-w-5xl mx-auto px-6">
-          <section className="py-16 md:py-24 border-b border-white/[0.06]">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-14 items-center">
-              <div className="md:col-span-7 space-y-6">
-                <div>
-                  <p className="flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] ac-text">
-                    <span className="h-px w-8 ac-bg opacity-70" />
-                    BSIT Student
-                  </p>
-                  <h1 className="mt-5 text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.02] text-slate-50">
-                    Christe Mae
-                    <br />
-                    <span className="bg-gradient-to-r from-slate-50 from-30% to-[rgb(var(--ac))] bg-clip-text text-transparent">
-                      Castillon
-                    </span>
-                  </h1>
-                  <p className="mt-5 flex items-center gap-1.5 text-sm text-slate-500">
-                    <MapPin className="w-3.5 h-3.5" />
-                    Davao City, Philippines
-                  </p>
-                </div>
-                <p className="text-base text-slate-400 leading-relaxed max-w-xl">{PROFILE.bio}</p>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Magnetic href="#projects" className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl ac-bg text-slate-950 font-medium text-sm shadow-lg" style={{ boxShadow: '0 10px 30px -10px rgb(var(--ac) / .6)' }}>
-                    <span>View Projects</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Magnetic>
-                  <Magnetic href="#tour" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13161F] border border-white/10 text-sm font-medium hover:border-[rgb(var(--ac)/0.4)]">
-                    <Camera className="w-4 h-4 ac-text" /><span>Cebu Tour</span>
-                  </Magnetic>
-                </div>
-              </div>
-              <div className="md:col-span-5">
-                <TiltPortrait src={PROFILE.portrait} name={PROFILE.name} />
-              </div>
-            </div>
+          <Landing />
 
-            {/* Interactive 3D Draggable Tech Sphere */}
+          {/* Interactive 3D Draggable Tech Sphere */}
+          <section className="pb-16 border-b border-white/[0.06]">
             <TechSphere3D skills={PROFILE.skills} />
           </section>
 
@@ -243,7 +198,7 @@ export default function App() {
               </div>
             </Reveal>
 
-            <ScatteredTourDeck key={selectedDay + takeaway} photos={filteredPhotos} onOpen={setPhotoIdx} />
+            <CylinderCarousel key={selectedDay + takeaway} photos={filteredPhotos} onOpen={setPhotoIdx} />
           </section>
 
           <JournalSection />
