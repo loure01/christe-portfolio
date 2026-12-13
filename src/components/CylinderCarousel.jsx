@@ -4,7 +4,7 @@ import { Play, Pause, Maximize2, MapPin } from 'lucide-react';
 
 
 const MIN_CARDS = 9;
-const GAP = 18; // space between cards, in px
+const GAP = 18; 
 export default function CylinderCarousel({ photos, onOpen, speed = 9 }) {
   const wrap = useRef(null);
   const ring = useRef(null);
@@ -30,7 +30,7 @@ export default function CylinderCarousel({ photos, onOpen, speed = 9 }) {
   const h = Math.round(w * 0.75);
   const R = Math.round((w / 2) / Math.tan(Math.PI / count) + GAP);
 
-  // card size follows the container width
+ 
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
@@ -101,7 +101,7 @@ export default function CylinderCarousel({ photos, onOpen, speed = 9 }) {
     return () => cancelAnimationFrame(raf);
   }, [n, count, step, w, R, speed]);
 
-  // ---- drag / click ----
+  
   const onPointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return;
     const s = st.current;

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-/* Scroll-progress bar + cursor spotlight.
-   Driven by refs, so scrolling or moving the mouse no longer re-renders the whole page. */
+
 export default function PageFx() {
   const bar = useRef(null);
   const glow = useRef(null);

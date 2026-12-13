@@ -60,6 +60,7 @@ export const PROFILE = {
 export const PROJECTS = [
   {
     id: 'clinic-system',
+    image: '/images/projects/clinic.jpg',
     title: 'Clinic Appointment System',
     category: 'Web',
     label: 'Full-Stack Web Application',
@@ -75,6 +76,7 @@ export const PROJECTS = [
   },
   {
     id: 'barkada-budget',
+    image: '/images/projects/budget.jpg',
     title: 'Barkada Budget Tracker',
     category: 'Mobile',
     label: 'Android Mobile Application',
@@ -90,45 +92,17 @@ export const PROJECTS = [
   },
   {
     id: 'hawak-mo-ang-beat',
-    title: 'HAWAK MO ANG BEAT',
+    image: '/images/projects/beat.jpg',
+    title: 'HAWAKMOANGBEAT+',
     category: 'Group',
-    label: 'Group Project',
+    label: 'Music App, Group Project',
     tech: ['Git & GitHub'],
     repo: 'https://github.com/rasce-chan/HAWAK-MO-ANG-BEAT',
     demo: '',
-    summary: 'A group project built together with my classmates, developed and shared through a single GitHub repository.',
+    summary: 'A music app built together with my classmates, developed and shared through a single GitHub repository.',
     details: [
       'Worked as part of a team, sharing code and project files through one collaborative GitHub repository.',
       'Open the repository to see the full source code, files, and project documentation.'
-    ]
-  },
-  {
-    id: 'ipt-final',
-    title: 'IPT Final Project',
-    category: 'Coursework',
-    label: 'Integrative Programming & Technologies',
-    tech: ['PHP', 'API Integration', 'JavaScript', 'MySQL'],
-    repo: 'https://github.com/loure01/IPT-Final-Project',
-    demo: '',
-    summary: 'Capstone course system demonstrating modular system integration, structured data exchange, and full-stack CRUD architecture.',
-    details: [
-      'Applied integrative programming principles to connect frontend interfaces cleanly with backend data services.',
-      'Implemented structured authentication, modular code organization, and reliable error handling.',
-      'Delivered a complete, documented academic software build meeting full rubric specifications.'
-    ]
-  },
-  {
-    id: 'adv-101',
-    title: 'ADV-101',
-    category: 'Coursework',
-    label: 'Advanced Programming Coursework',
-    tech: ['JavaScript', 'Algorithms', 'UI Architecture'],
-    repo: 'https://github.com/loure01/ADV-101',
-    demo: '',
-    summary: 'Collection of structured programming exercises, data-handling modules, and interactive logic implementations for ADV-101.',
-    details: [
-      'Focused on clean control flow, modular function design, and maintainable code structure.',
-      'Tested edge cases and refined input/output handling across multiple problem sets.'
     ]
   }
 ];

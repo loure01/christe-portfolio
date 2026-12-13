@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
-/* Grainy blue / gray / black silk folds that ripple around the mouse */
-const BRIGHTNESS = '0.85'; // 0.6 = darker, 1.0 = more vivid
+
+const BRIGHTNESS = '0.85'; 
 
 const VERT = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`;
 
@@ -55,7 +55,7 @@ export default function StippleBackground() {
   useEffect(() => {
     const c = ref.current;
     const gl = c.getContext('webgl');
-    if (!gl) return; // the CSS gradient on the canvas stays as a fallback
+    if (!gl) return; 
 
     const prog = gl.createProgram();
     [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]].forEach(([type, src]) => {
@@ -108,7 +108,7 @@ export default function StippleBackground() {
     };
     const leave = () => { m.want = 0; };
 
-    // redraw on theme change when animation is turned off
+    
     const mo = new MutationObserver(() => still && draw());
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 

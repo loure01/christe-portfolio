@@ -1,23 +1,23 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   ExternalLink, MapPin, FolderGit2, Camera, X,
-  ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, Palette
+  ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { PROFILE, PROJECTS, TOUR_TAKEAWAYS, TOUR_PHOTOS, THEMES } from './data/portfolioData';
+import { PROFILE, PROJECTS, TOUR_TAKEAWAYS, TOUR_PHOTOS } from './data/portfolioData';
 import PrintableCV from './components/PrintableCV';
 import ResumeSection from './components/ResumeSection';
 import JournalSection from './components/JournalSection';
 import SocialLinks from './components/SocialLinks';
 import { TechChips } from './components/TechLogo';
-import { MobileDock, ThemeToggle, useThemeMode, LIGHT_THEMES } from './components/Extras';
-import Landing from './components/Landing';
-import StippleBackground from './components/StippleBackground';
-import TechSphere3D from './components/TechSphere3D';
+import { IntroLoader, MobileDock } from './components/Extras';
+import TiltPortrait from './components/TiltPortrait';
+import ProjectStack from './components/ProjectStack';
 import PageFx from './components/PageFx';
+import StippleBackground from './components/StippleBackground';
 import { Lightbox } from './components/ScatteredTourDeck';
 import CylinderCarousel from './components/CylinderCarousel';
 import {
-  Reveal, TiltCard, CursorFollower
+  Reveal, NavAvatar, Magnetic, CursorFollower
 } from './components/Effects';
 
 function GithubIcon({ className = 'w-4 h-4' }) {
@@ -37,16 +37,15 @@ const TITLE_STYLE = {
   fontVariantNumeric: 'normal'
 };
 
+// one accent color for the whole site (red green blue)
+const accent = '96 165 250';
+
 export default function App() {
   const [selectedDay, setSelectedDay] = useState('All');
   const [takeaway, setTakeaway] = useState('all');
   const [projFilter, setProjFilter] = useState('All');
   const [activeProject, setActiveProject] = useState(null);
   const [photoIdx, setPhotoIdx] = useState(null);
-  const [theme, setTheme] = useState(() => Object.keys(THEMES)[0]);
-  const [mode, toggleMode] = useThemeMode();
-  // never undefined, even if the two theme lists ever get out of sync
-  const accent = (mode === 'light' ? LIGHT_THEMES : THEMES)[theme] || THEMES[theme] || Object.values(THEMES)[0];
   const [section, setSection] = useState('top');
 
 
@@ -78,12 +77,11 @@ export default function App() {
     return () => io.disconnect();
   }, []);
 
-  const nextTheme = () => { const k = Object.keys(THEMES); setTheme(k[(k.indexOf(theme) + 1) % k.length]); };
-
   const navItems = [['projects', 'Projects'], ['tour', 'Cebu Tour'], ['journal', 'Journal'], ['resume', 'CV & Biodata']];
 
   return (
     <div style={{ '--ac': accent }} className="min-h-screen bg-[#0B0D12] text-slate-200 selection:bg-[rgb(var(--ac)/0.3)] relative overflow-x-clip print:bg-white print:text-slate-900 print:overflow-visible">
+      <IntroLoader name={PROFILE.name} portrait={PROFILE.portrait} accent={accent} />
       <PrintableCV />
 
       <div className="print:hidden">
@@ -104,24 +102,48 @@ export default function App() {
             </nav>
 
             <div className="flex items-center gap-2">
-              {/* phones: contacts are hidden, so the display controls live here */}
-              <div className="flex sm:hidden items-center gap-2">
-                <ThemeToggle mode={mode} onToggle={toggleMode} />
-                <button onClick={nextTheme} aria-label={`Accent: ${theme}. Click to change`} title={`Accent: ${theme}`} className="p-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.5)] transition-all cursor-pointer">
-                  <Palette className="w-4 h-4 ac-text" />
-                </button>
-              </div>
               <SocialLinks size="sm" tip="bottom" className="hidden md:flex" />
             </div>
           </div>
         </header>
 
         <main id="top" className="relative z-10 max-w-5xl mx-auto px-6">
-          <Landing />
+          <section className="py-16 md:py-24 border-b border-white/[0.06]">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-14 items-center">
+              <div className="md:col-span-7 space-y-6">
+                <div>
+                  <p className="flex items-center gap-3 font-mono text-xs sm:text-sm uppercase tracking-[0.2em] ac-text">
+                    <span className="h-px w-8 ac-bg opacity-70" />
+                    BSIT Student
+                  </p>
+                  <h1 className="mt-5 text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.02] text-slate-50">
+                    Christe Mae
+                    <br />
+                    <span className="bg-gradient-to-r from-slate-50 from-30% to-[rgb(var(--ac))] bg-clip-text text-transparent">
+                      Castillon
+                    </span>
+                  </h1>
+                  <p className="mt-5 flex items-center gap-1.5 text-sm text-slate-500">
+                    <MapPin className="w-3.5 h-3.5" />
+                    Davao City, Philippines
+                  </p>
+                </div>
+                <p className="text-base text-slate-400 leading-relaxed max-w-xl">{PROFILE.bio}</p>
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <Magnetic href="#projects" className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-xl ac-bg text-slate-950 font-medium text-sm shadow-lg" style={{ boxShadow: '0 10px 30px -10px rgb(var(--ac) / .6)' }}>
+                    <span>View Projects</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Magnetic>
+                  <Magnetic href="#tour" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13161F] border border-white/10 text-sm font-medium hover:border-[rgb(var(--ac)/0.4)]">
+                    <Camera className="w-4 h-4 ac-text" /><span>Cebu Tour</span>
+                  </Magnetic>
+                </div>
+              </div>
+              <div className="md:col-span-5">
+                <TiltPortrait src={PROFILE.portrait} name={PROFILE.name} />
+              </div>
+            </div>
 
-          {/* Interactive 3D Draggable Tech Sphere */}
-          <section className="pb-16 border-b border-white/[0.06]">
-            <TechSphere3D skills={PROFILE.skills} />
           </section>
 
           <section id="projects" className="py-16 md:py-20 border-b border-white/[0.06]">
@@ -142,29 +164,7 @@ export default function App() {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {projects.map((project, i) => (
-                <Reveal key={project.id} delay={i * 70}>
-                  <TiltCard onClick={() => setActiveProject(project)} className="p-6 cursor-pointer group h-full">
-                    <div className="flex flex-col justify-between h-full">
-                      <div>
-                        <div className="flex items-start justify-between gap-4 mb-3">
-                          <span className="text-xs font-medium ac-text">{project.label}</span>
-                          <span className="p-1.5 rounded-lg bg-white/[0.04] text-slate-400 group-hover:ac-bg group-hover:text-slate-950 transition-all group-hover:rotate-45">
-                            <ArrowUpRight className="w-4 h-4" />
-                          </span>
-                        </div>
-                        <h3 style={TITLE_STYLE} className="text-lg text-slate-50 mb-2">{project.title}</h3>
-                        <p className="text-sm text-slate-400 leading-relaxed mb-5">{project.summary}</p>
-                      </div>
-                      <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.05]">
-                        <TechChips list={project.tech} />
-                      </div>
-                    </div>
-                  </TiltCard>
-                </Reveal>
-              ))}
-            </div>
+            <ProjectStack projects={projects} onOpen={setActiveProject} />
           </section>
 
           <section id="tour" className="py-16 md:py-20 border-b border-white/[0.06]">
@@ -212,16 +212,6 @@ export default function App() {
             <SocialLinks size="sm" />
           </div>
         </footer>
-
-        {/* Display controls: floating, separate from contacts (hidden on phones; they're in the header there) */}
-        <div className="hidden sm:flex fixed bottom-6 right-6 z-50 items-center gap-1.5 p-1.5 rounded-2xl bg-[#13161F]/90 backdrop-blur-xl border border-white/10 shadow-2xl shadow-black/30">
-          <ThemeToggle mode={mode} onToggle={toggleMode} />
-          <span className="w-px h-5 bg-white/10" />
-          <button onClick={nextTheme} aria-label={`Accent: ${theme}. Click to change`} title={`Accent color: ${theme}`} className="flex items-center gap-2 pl-2 pr-3 py-2 rounded-lg bg-white/[0.04] border border-white/[0.08] hover:border-[rgb(var(--ac)/0.5)] transition-all cursor-pointer">
-            <Palette className="w-4 h-4 ac-text" />
-            <span className="w-2.5 h-2.5 rounded-full ac-bg" />
-          </button>
-        </div>
 
         <MobileDock active={section} />
 

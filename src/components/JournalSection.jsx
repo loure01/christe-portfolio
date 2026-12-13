@@ -5,7 +5,7 @@ import { Reveal } from './Effects';
 
 const byId = Object.fromEntries(TOUR_PHOTOS.map((p) => [p.id, p]));
 
-/* One stop: photos on the left, my words on the right */
+
 function Stop({ stop, first }) {
   const photos = stop.photos.map((id) => byId[id]).filter(Boolean);
   const [i, setI] = useState(0);

@@ -28,7 +28,7 @@ function useFirstWorking(slugs) {
   return state;
 }
 
-/* Paints a brand silhouette in whatever text color its parent has */
+
 export function MaskLogo({ slugs, size = 24, Fallback = Code2 }) {
   const { src, failed } = useFirstWorking(slugs);
   const box = { width: size, height: size };
@@ -49,7 +49,7 @@ export function MaskLogo({ slugs, size = 24, Fallback = Code2 }) {
 const L = (...slugs) => ({ slugs });
 const I = (icon) => ({ icon });
 
-/* label (as written in portfolioData.js)  →  logo(s) */
+
 export const TECH = {
   // skills
   'HTML5': [L('html5')],
@@ -88,7 +88,7 @@ function Glyph({ g, size }) {
   return <MaskLogo slugs={g.slugs} size={size} />;
 }
 
-/* Just the logo(s), no box */
+
 export function TechLogo({ name, size = 24 }) {
   const logos = TECH[name] || [I(Code2)];
   return (
@@ -98,7 +98,7 @@ export function TechLogo({ name, size = 24 }) {
   );
 }
 
-/* Logo in a tile; the name appears as a tooltip on hover / tap / keyboard focus */
+
 export function TechTile({ name, size = 28 }) {
   const logos = TECH[name] || [I(Code2)];
   return (

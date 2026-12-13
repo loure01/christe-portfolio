@@ -1,20 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import { MaskLogo } from './TechLogo';
 
-/* ------------------------------------------------------------------ *
- *  Floating logo space
- *  - your tech logos drift at different depths (far = small + blurry + faint,
- *    near = bigger + sharper), all plain single-color
- *  - mouse moves the scene in 3D-style parallax, scrolling drifts it too
- *  - a soft aurora glow in your accent color sits underneath
- * ------------------------------------------------------------------ */
+
 
 const LOGOS = [
   ['php'], ['kotlin'], ['react'], ['mysql'], ['html5'], ['css3', 'css'], ['javascript'],
   ['tailwindcss'], ['git'], ['github'], ['vite'], ['androidstudio'], ['android'], ['xampp']
 ];
 
-// tiny seeded random so the layout is the same on every load
+
 const rng = (seed) => () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
 
 const ITEMS = (() => {

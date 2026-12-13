@@ -6,7 +6,7 @@ import { TechTile } from './TechLogo';
 import SocialLinks from './SocialLinks';
 import Certificates from './Certificates';
 
-/* How far the viewer has scrolled through an element (0 → 1) */
+
 function useScrollFill(ref) {
   const [p, setP] = useState(0);
   useEffect(() => {
@@ -28,7 +28,7 @@ function useScrollFill(ref) {
   return p;
 }
 
-/* One full-width "chapter": big sticky title on the left, content on the right */
+
 function Chapter({ no, icon: Icon, kicker, title, blurb, children }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-20 md:py-28 border-t border-white/[0.06]">

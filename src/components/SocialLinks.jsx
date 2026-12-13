@@ -2,7 +2,7 @@ import React from 'react';
 import { Users, Camera, Mail } from 'lucide-react';
 import { MaskLogo } from './TechLogo';
 
-/* ✏️ Edit your contact links here */
+
 export const CONTACTS = [
   { id: 'github', label: 'GitHub', handle: '@loure01', href: 'https://github.com/loure01', brand: '148 163 184' },
   { id: 'facebook', label: 'Facebook', handle: 'Christe Mae on Facebook', href: 'https://www.facebook.com/christiemae24', brand: '24 119 242', slug: 'facebook', Fallback: Users },
@@ -23,7 +23,7 @@ function ContactLogo({ c, size }) {
   return <MaskLogo slugs={[c.slug]} size={size} Fallback={c.Fallback} />;
 }
 
-/* size="sm" for header/footer, size="lg" for the big contact banner */
+
 export default function SocialLinks({ size = 'sm', className = '', tip = 'top' }) {
   const lg = size === 'lg';
   const box = lg ? 68 : 38;

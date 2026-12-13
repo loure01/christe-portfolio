@@ -2,7 +2,7 @@ import React, { useState, useEffect, useLayoutEffect, useRef, useCallback } from
 import { flushSync } from 'react-dom';
 import { Sun, Moon, Home, FolderGit2, Camera, BookOpen, User } from 'lucide-react';
 
-/* Darker accents so colored text stays readable on a white background */
+
 export const LIGHT_THEMES = {
   Indigo: '79 70 229',
   Mint: '5 150 105',
@@ -10,11 +10,7 @@ export const LIGHT_THEMES = {
   Amber: '217 119 6'
 };
 
-/* ---------------------------------------------------------------- *
- * 1. LIGHT / DARK MODE
- *    - remembers the choice
- *    - circular "wipe" from the button (falls back to an instant swap)
- * ---------------------------------------------------------------- */
+
 export function useThemeMode() {
   const [mode, setMode] = useState(() => {
     try { return localStorage.getItem('theme-mode') || 'dark'; } catch { return 'dark'; }
@@ -67,11 +63,7 @@ export function ThemeToggle({ mode, onToggle }) {
   );
 }
 
-/* ---------------------------------------------------------------- *
- * 2. MOBILE BOTTOM DOCK
- *    - phones only, sliding highlight follows the section you're in
- *    - hides when you scroll down, returns when you scroll up
- * ---------------------------------------------------------------- */
+
 const DOCK_ITEMS = [
   { id: 'top', label: 'Home', Icon: Home },
   { id: 'projects', label: 'Projects', Icon: FolderGit2 },
@@ -135,11 +127,7 @@ export function MobileDock({ active }) {
   );
 }
 
-/* ---------------------------------------------------------------- *
- * 3. INTRO ANIMATION
- *    portrait ring draws → name letters rise → % counter → curtain
- *    opens. Plays once per browser tab; click to skip.
- * ---------------------------------------------------------------- */
+
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
 export function IntroLoader({ name, portrait, accent = '129 140 248' }) {
