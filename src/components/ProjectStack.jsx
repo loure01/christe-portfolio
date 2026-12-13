@@ -1,11 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 
-
-const DOT_SIZE = 7;      
-const CONTRAST = 14;     
-const BRIGHTNESS = 1.05; 
-
+const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 export default function ProjectStack({ projects, onOpen }) {
   const n = projects.length;
@@ -35,26 +31,22 @@ export default function ProjectStack({ projects, onOpen }) {
               </button>
             </div>
 
-            {/* Halftone photo */}
-            <div
-              className="relative order-1 md:order-2 h-52 md:h-[340px] rounded-xl overflow-hidden bg-black"
-              style={{ filter: `contrast(${CONTRAST})`, isolation: 'isolate' }}
-            >
+            <div className="relative order-1 md:order-2 h-52 md:h-[340px] rounded-xl overflow-hidden bg-[#0B0D12]">
               <img
                 src={p.image}
                 alt=""
                 loading="lazy"
                 className="w-full h-full object-cover"
-                style={{ filter: `grayscale(1) brightness(${BRIGHTNESS}) blur(0.6px)` }}
+                style={{ filter: 'grayscale(1) contrast(1.2) brightness(0.75)' }}
               />
               <div
                 aria-hidden="true"
                 className="absolute inset-0 pointer-events-none"
-                style={{
-                  backgroundImage: 'radial-gradient(circle closest-side, #fff 0%, #000 100%)',
-                  backgroundSize: `${DOT_SIZE}px ${DOT_SIZE}px`,
-                  mixBlendMode: 'screen'
-                }}
+                style={{ backgroundImage: GRAIN, opacity: 0.45, mixBlendMode: 'overlay' }}
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#0B0D12]/80 to-transparent"
               />
             </div>
           </article>

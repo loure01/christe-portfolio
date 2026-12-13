@@ -75,6 +75,21 @@ export const PROJECTS = [
     ]
   },
   {
+    id: 'hawak-mo-ang-beat',
+    image: '/images/projects/beat.jpg',
+    title: 'HAWAK MO ANG BEAT',
+    category: 'Group',
+    label: 'Music App, Group Project',
+    tech: ['Git & GitHub'],
+    repo: 'https://github.com/rasce-chan/HAWAK-MO-ANG-BEAT',
+    demo: '',
+    summary: 'A music app built together with my classmates, developed and shared through a single GitHub repository.',
+    details: [
+      'Worked as part of a team, sharing code and project files through one collaborative GitHub repository.',
+      'Open the repository to see the full source code, files, and project documentation.'
+    ]
+  },
+  {
     id: 'barkada-budget',
     image: '/images/projects/budget.jpg',
     title: 'Barkada Budget Tracker',
@@ -88,21 +103,6 @@ export const PROJECTS = [
       'Developed native Android screens in Kotlin with intuitive expense entry, member split calculations, and clear balance summaries.',
       'Structured clean state handling so group expenses remain accurate and easy to audit on the go.',
       'Crafted an accessible, mobile-first interface tailored for quick everyday tracking.'
-    ]
-  },
-  {
-    id: 'hawak-mo-ang-beat',
-    image: '/images/projects/beat.jpg',
-    title: 'HAWAKMOANGBEAT+',
-    category: 'Group',
-    label: 'Music App, Group Project',
-    tech: ['Git & GitHub'],
-    repo: 'https://github.com/rasce-chan/HAWAK-MO-ANG-BEAT',
-    demo: '',
-    summary: 'A music app built together with my classmates, developed and shared through a single GitHub repository.',
-    details: [
-      'Worked as part of a team, sharing code and project files through one collaborative GitHub repository.',
-      'Open the repository to see the full source code, files, and project documentation.'
     ]
   }
 ];
