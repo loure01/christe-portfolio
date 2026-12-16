@@ -141,9 +141,7 @@ export const TOUR_PHOTOS = [
   T(16, 'Free Time', 'Leisure', 'Cebu Tour — Evening Wrap-Up', 'Cebu • Cultural & Leisure', '/images/FREE TIME 3.jpg', 'Final leisure highlights before heading back to Davao City.')
 ];
 
-/* ✏️ TOUR JOURNAL
-   Each day has stops. `photos` are ids from TOUR_PHOTOS, `story` is written
-   from my point of view in simple words. Edit any sentence you like. */
+
 export const JOURNAL = [
   {
     day: 'Day 1',
@@ -153,6 +151,7 @@ export const JOURNAL = [
         name: 'Mata Technologies Inc.',
         place: 'Cebu City • Industry Visit 01',
         photos: [1, 2, 3],
+        notes: ['/images/journal/journal1.jpg'],
         story: [
           'I explored virtual reality, 360° mapping, and immersive software here.',
           'It was amazing to see how software can make people feel like they are standing inside a place, even from far away.'
@@ -162,6 +161,7 @@ export const JOURNAL = [
         name: 'Mariosoft Solutions',
         place: 'Cebu City • Industry Visit 02',
         photos: [4, 17],
+        notes: ['/images/journal/journal1.2.jpg', '/images/journal/journal1.3.jpg'],
         story: [
           'I learned how a software company builds systems for its clients, from the first idea until it is finished.',
           'Seeing real IT projects up close helped me understand what working in this field is like. We also had an open forum with the team.'
@@ -177,6 +177,7 @@ export const JOURNAL = [
         name: 'Sansan Global Development',
         place: 'Cebu IT Park • Industry Visit 03',
         photos: [5],
+        notes: ['/images/journal/journal3.1.jpg'],
         story: [
           'I got an inside look at how a global software company works.',
           'I learned about cloud-based tools for managing contacts, and how the team stays on the same page through agile teamwork.'
@@ -186,6 +187,7 @@ export const JOURNAL = [
         name: 'Cubeworks',
         place: 'Cebu City • Industry Visit 04',
         photos: [6],
+        notes: ['/images/journal/journal2.1.jpg'],
         story: [
           'I saw how a modern workplace runs its daily digital operations.',
           'The way their space and systems work together gave me new ideas about what a good work environment can look like.'
@@ -210,6 +212,7 @@ export const JOURNAL = [
         name: 'Cebu Planetarium',
         place: 'Cebu City • Educational Immersion',
         photos: [10],
+        notes: ['/images/journal/journal6.1.jpg'],
         story: [
           'I saw how astronomy and science are shown through projection technology and simulations.',
           'It showed me that technology is not only for apps and websites, it can also help people see space.'
@@ -246,7 +249,7 @@ export const JOURNAL = [
   }
 ];
 
-/* ✏️ CERTIFICATES — put the image in public/images/ and match the file name here */
+
 export const CERTIFICATES = [
   { id: 'cebu-tour', title: 'Cebu Educational Tour Certificate', issuer: 'HCDC BSIT Educational Tour', src: '/images/CERTIFICATE.jpg' }
 ];

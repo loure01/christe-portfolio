@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, MapPin } from 'lucide-react';
+import { BookOpen, MapPin, ChevronDown, ChevronUp } from 'lucide-react';
 import { JOURNAL, TOUR_PHOTOS } from '../data/portfolioData';
 import { Reveal } from './Effects';
 
@@ -7,7 +7,10 @@ const byId = Object.fromEntries(TOUR_PHOTOS.map((p) => [p.id, p]));
 
 
 function Stop({ stop, first }) {
-  const photos = stop.photos.map((id) => byId[id]).filter(Boolean);
+  
+  const photos = stop.notes
+    ? stop.notes.map((src, n) => ({ id: src, src, title: `${stop.name} notes, page ${n + 1}` }))
+    : stop.photos.map((id) => byId[id]).filter(Boolean);
   const [i, setI] = useState(0);
   const [err, setErr] = useState({});
   const main = photos[i];
@@ -17,18 +20,20 @@ function Stop({ stop, first }) {
     <Reveal>
       <div className={`grid md:grid-cols-2 gap-6 md:gap-10 items-center py-10 ${first ? 'pt-0' : 'border-t border-white/[0.06]'}`}>
         <div>
-          <div className="relative aspect-[4/3] rounded-2xl overflow-hidden card-surface">
+          <div className={`relative rounded-2xl overflow-hidden card-surface ${stop.notes ? 'aspect-[3/4]' : 'aspect-[4/3]'}`}>
             {!err[main.id] ? (
+              <a href={main.src} target="_blank" rel="noreferrer" title="Open full size">
               <img
                 key={main.id}
                 src={main.src}
                 alt={main.title}
                 loading="lazy"
                 onError={() => setErr((e) => ({ ...e, [main.id]: true }))}
-                className="fade-img w-full h-full object-cover"
+                className={`fade-img w-full h-full ${stop.notes ? 'object-contain bg-white' : 'object-cover'}`}
               />
+              </a>
             ) : (
-              <div className="w-full h-full bg-[#10131C]" />
+              <div className="w-full h-full bg-[#0d1626]" />
             )}
           </div>
           {photos.length > 1 && (
@@ -65,18 +70,36 @@ function Stop({ stop, first }) {
   );
 }
 
-export default function JournalSection() {
+export default function JournalSection({ open, onToggle }) {
+  const hide = () => {
+    onToggle();
+    requestAnimationFrame(() => document.getElementById('journal')?.scrollIntoView());
+  };
+
   return (
     <section id="journal" className="py-16 md:py-20 border-b border-white/[0.06]">
       <Reveal>
-        <div className="mb-14">
+        <div className={`flex flex-col sm:flex-row sm:items-end justify-between gap-4 ${open ? 'mb-14' : ''}`}>
+          <div>
           <p className="text-xs uppercase tracking-widest ac-text mb-2 flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5" />Tour Journal
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-50">Our Cebu journal</h2>
           <p className="text-sm text-slate-400 mt-2 max-w-xl">My notes from each day of the HCDC Cebu Educational Tour.</p>
+          </div>
+          <button
+            onClick={onToggle}
+            aria-expanded={open}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#111925] border border-white/10 text-xs font-medium text-slate-100 hover:border-[rgb(var(--ac)/0.4)] self-start sm:self-auto shrink-0 cursor-pointer"
+          >
+            {open ? <ChevronUp className="w-4 h-4 ac-text" /> : <ChevronDown className="w-4 h-4 ac-text" />}
+            {open ? 'Hide journal' : 'Open journal'}
+          </button>
         </div>
       </Reveal>
+
+      {open && (
+      <>
 
       <div className="space-y-16 md:space-y-24">
         {JOURNAL.map((day, di) => (
@@ -95,6 +118,11 @@ export default function JournalSection() {
           </div>
         ))}
       </div>
+      <div className="mt-10 flex justify-center">
+        <button onClick={hide} className="pill">Hide journal</button>
+      </div>
+      </>
+      )}
     </section>
   );
 }

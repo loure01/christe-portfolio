@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 import {
   ExternalLink, MapPin, FolderGit2, Camera, X,
   ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight
@@ -13,7 +14,7 @@ import { IntroLoader, MobileDock } from './components/Extras';
 import TiltPortrait from './components/TiltPortrait';
 import ProjectStack from './components/ProjectStack';
 import PageFx from './components/PageFx';
-import StippleBackground from './components/StippleBackground';
+import RetroCity from './components/RetroCity';
 import { Lightbox } from './components/ScatteredTourDeck';
 import CylinderCarousel from './components/CylinderCarousel';
 import {
@@ -38,7 +39,7 @@ const TITLE_STYLE = {
 };
 
 // one accent color for the whole site (red green blue)
-const accent = '96 165 250';
+const accent = '255 210 63';
 
 export default function App() {
   const [selectedDay, setSelectedDay] = useState('All');
@@ -47,7 +48,21 @@ export default function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [photoIdx, setPhotoIdx] = useState(null);
   const [section, setSection] = useState('top');
+  const [journalOpen, setJournalOpen] = useState(() => window.location.hash === '#journal');
 
+  /* Every in-page link goes through here: only a Journal link opens the journal,
+     any other one closes it, then we scroll once the page has its new height. */
+  const handleAnchor = (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const id = link.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    flushSync(() => setJournalOpen(id === 'journal'));
+    target.scrollIntoView();
+    window.history.replaceState(null, '', `#${id}`);
+  };
 
   const days = ['All', 'Day 1', 'Day 2', 'Day 3', 'Free Time'];
   const activeTakeaway = TOUR_TAKEAWAYS.find((t) => t.id === takeaway) || TOUR_TAKEAWAYS[0];
@@ -80,16 +95,16 @@ export default function App() {
   const navItems = [['projects', 'Projects'], ['tour', 'Cebu Tour'], ['journal', 'Journal'], ['resume', 'CV & Biodata']];
 
   return (
-    <div style={{ '--ac': accent }} className="min-h-screen bg-[#0B0D12] text-slate-200 selection:bg-[rgb(var(--ac)/0.3)] relative overflow-x-clip print:bg-white print:text-slate-900 print:overflow-visible">
+    <div onClickCapture={handleAnchor} style={{ '--ac': accent }} className="min-h-screen bg-[#070d18] text-slate-200 selection:bg-[rgb(var(--ac)/0.3)] relative overflow-x-clip print:bg-white print:text-slate-900 print:overflow-visible">
       <IntroLoader name={PROFILE.name} accent={accent} />
       <PrintableCV />
 
       <div className="print:hidden">
-        <StippleBackground />
+        <RetroCity />
         <CursorFollower />
         <PageFx />
 
-        <header className="sticky top-0 z-40 bg-[#0B0D12]/80 backdrop-blur-xl border-b border-white/[0.06]">
+        <header className="sticky top-0 z-40 bg-[#070d18]/80 backdrop-blur-xl border-b border-white/[0.06]">
           <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
         
 
@@ -119,7 +134,7 @@ export default function App() {
                   <h1 className="mt-5 text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.02] text-slate-50">
                     Christe Mae
                     <br />
-                    <span className="bg-gradient-to-r from-slate-50 from-30% to-[rgb(var(--ac))] bg-clip-text text-transparent">
+                    <span className="bg-gradient-to-r from-[#ffe08a] to-[#ff7a45] bg-clip-text text-transparent">
                       Castillon
                     </span>
                   </h1>
@@ -134,7 +149,7 @@ export default function App() {
                     <span>View Projects</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Magnetic>
-                  <Magnetic href="#tour" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#13161F] border border-white/10 text-sm font-medium hover:border-[rgb(var(--ac)/0.4)]">
+                  <Magnetic href="#tour" className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#111925] border border-white/10 text-sm font-medium hover:border-[rgb(var(--ac)/0.4)]">
                     <Camera className="w-4 h-4 ac-text" /><span>Cebu Tour</span>
                   </Magnetic>
                 </div>
@@ -201,7 +216,7 @@ export default function App() {
             <CylinderCarousel key={selectedDay + takeaway} photos={filteredPhotos} onOpen={setPhotoIdx} />
           </section>
 
-          <JournalSection />
+          <JournalSection open={journalOpen} onToggle={() => setJournalOpen((v) => !v)} />
 
           <ResumeSection />
         </main>
