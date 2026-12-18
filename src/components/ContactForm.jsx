@@ -67,7 +67,7 @@ export default function ContactForm() {
 
       <div>
         <p className="font-mono text-xs uppercase tracking-widest ac-text">Send me a message</p>
-        <p className="mt-1.5 text-sm text-slate-400">It goes straight to my email.</p>
+        <h2 className="text-3xl sm:text-4xl font-bold text-slate-100">Contact Me</h2>
       </div>
 
       <label className="block">
