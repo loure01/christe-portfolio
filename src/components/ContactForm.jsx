@@ -9,22 +9,25 @@ const field =
   'w-full rounded-xl bg-[#0d1626] border border-white/10 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition-colors focus:border-[rgb(var(--ac))]';
 
 export default function ContactForm() {
-  const [status, setStatus] = useState('idle'); 
+  const [status, setStatus] = useState('idle');
   const [note, setNote] = useState('');
 
   const onSubmit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
     const d = Object.fromEntries(new FormData(form));
-    if (d.botcheck) return; 
+    if (d.botcheck) return;
 
     setStatus('sending');
     setNote('');
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
     try {
       const web3 = !!ACCESS_KEY;
       const res = await fetch(web3 ? 'https://api.web3forms.com/submit' : `https://formsubmit.co/ajax/${MY_EMAIL}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
         body: JSON.stringify(
           web3
             ? {
@@ -47,7 +50,7 @@ export default function ContactForm() {
         )
       });
       const json = await res.json();
-      const ok = json.success === true || json.success === 'true';
+      const ok = res.ok && (json.success === true || json.success === 'true');
       if (!ok) throw new Error(json.message || 'Something went wrong.');
       form.reset();
       setStatus('sent');
@@ -56,6 +59,8 @@ export default function ContactForm() {
       console.warn('Contact form:', err);
       setStatus('error');
       setNote('Your message could not be sent. Please try again or email me directly.');
+    } finally {
+      clearTimeout(timeoutId);
     }
   };
 
