@@ -54,7 +54,7 @@ export default function ContactForm() {
       if (!ok) throw new Error(json.message || 'Something went wrong.');
       form.reset();
       setStatus('sent');
-      setNote('Thank you! Your message was sent and I will reply by email.');
+      setNote('Thank you! Your message was sent.');
     } catch (err) {
       console.warn('Contact form:', err);
       setStatus('error');
