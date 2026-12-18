@@ -230,8 +230,34 @@ export default function RetroCity() {
       subway.x = subway.dir > 0 ? -subway.cars * 24 : W + subway.cars * 24;
     };
 
-    const G = { state: 'wait', timer: 1.4, dir: 1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null, landB: null, landX: 0, landT: 0, swings: 0 };
-    const GW = { white: '#f4f7fd', black: '#12151f', navy: '#1c2236', pink: '#ff4fa3', cyan: '#35d6ff', skin: '#f3cba8', web: '#eef5ff' };
+    const HEROES = [
+      {
+        name: 'gwen',
+        state: 'wait', timer: 1.0, dir: 1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null, landB: null, landX: 0, landT: 0, swings: 0, phase: 0,
+        suit: { primary: '#f4f7fd', secondary: '#12151f', shin1: '#1c2236', shin2: '#12151f', accent1: '#ff4fa3', accent2: '#35d6ff', glove: '#ff4fa3', shoe: '#ff4fa3', head: '#f4f7fd', face: '#f3cba8', eye: '#12151f', glow: '#ff4fa3', web: '#eef5ff' }
+      },
+      {
+        name: 'miles',
+        state: 'wait', timer: 2.6, dir: -1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null, landB: null, landX: 0, landT: 0, swings: 0, phase: 1.3,
+        suit: { primary: '#12151f', secondary: '#d92638', shin1: '#181c28', shin2: '#12151f', accent1: '#ff2e4c', accent2: '#d92638', glove: '#ff2e4c', shoe: '#ff2e4c', head: '#12151f', face: '#12151f', eye: '#f4f7fd', glow: '#ff2e4c', web: '#eef5ff' }
+      },
+      {
+        name: 'tobey',
+        state: 'wait', timer: 4.2, dir: 1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null, landB: null, landX: 0, landT: 0, swings: 0, phase: 2.5,
+        suit: { primary: '#d62828', secondary: '#1d3b7a', shin1: '#1d3b7a', shin2: '#d62828', accent1: '#c0cad8', accent2: '#1d3b7a', glove: '#d62828', shoe: '#d62828', head: '#d62828', face: '#d62828', eye: '#ffffff', glow: '#3b82f6', web: '#eef5ff' }
+      },
+      {
+        name: 'andrew',
+        state: 'wait', timer: 5.8, dir: -1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null, landB: null, landX: 0, landT: 0, swings: 0, phase: 3.7,
+        suit: { primary: '#e02f3f', secondary: '#16356b', shin1: '#16356b', shin2: '#e02f3f', accent1: '#16356b', accent2: '#ffd23f', glove: '#e02f3f', shoe: '#e02f3f', head: '#e02f3f', face: '#e02f3f', eye: '#ffffff', glow: '#ffd23f', web: '#eef5ff' }
+      },
+      {
+        name: 'tom',
+        state: 'wait', timer: 7.4, dir: 1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null, landB: null, landX: 0, landT: 0, swings: 0, phase: 4.9,
+        suit: { primary: '#c81e2f', secondary: '#152238', shin1: '#152238', shin2: '#c81e2f', accent1: '#f5b82e', accent2: '#35d6ff', glove: '#f5b82e', shoe: '#f5b82e', head: '#c81e2f', face: '#c81e2f', eye: '#ffffff', glow: '#f5b82e', web: '#eef5ff' }
+      }
+    ];
+
     const vec = (th) => [Math.sin(th), Math.cos(th)];
     const pline = (x0, y0, x1, y1, w, color) => {
       const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
@@ -247,12 +273,12 @@ export default function RetroCity() {
         R(cx - half, cy + dy, half * 2 + 1, 1, color);
       }
     };
-    const angleAt = (tau) => {
+    const angleAt = (G, tau) => {
       const k = Math.PI * 0.72;
       const e = Math.sin((tau - 0.5) * k) / Math.sin(0.5 * k);
       return (G.a0 + G.a1) / 2 + ((G.a1 - G.a0) / 2) * e;
     };
-    const findBuildingAnchor = (px) => {
+    const findBuildingAnchor = (G, px) => {
       const d = G.dir;
       const ahead = world.mid.filter((b) => {
         const cx = b.x + b.w * 0.5;
@@ -267,9 +293,9 @@ export default function RetroCity() {
         ay: top + 3 + Math.random() * Math.min(18 * u, b.h * 0.25)
       };
     };
-    const startSwing = (px, py) => {
+    const startSwing = (G, px, py) => {
       const d = G.dir;
-      const anc = findBuildingAnchor(px);
+      const anc = findBuildingAnchor(G, px);
       G.ax = anc.ax;
       G.ay = anc.ay;
       const dx = px - G.ax, dy = Math.max(12 * u, py - G.ay);
@@ -285,8 +311,46 @@ export default function RetroCity() {
       const sx = G.ax + offX(0.4), sy = G.ay + offY(0.4);
       for (let i = 0; i < 4; i++) puffs.push({ x: sx, y: sy, vx: (Math.random() - 0.5) * 18, vy: (Math.random() - 0.5) * 18, life: 0.35, max: 0.35, c: '#ffffff', spark: true });
     };
-    const drawGwen = () => {
+    const SPRITE = [
+      '....OOOOO....',
+      '..OORRRRROO..',
+      '.ORRRRRRRRRO.',
+      '.OROOOROOORO.',
+      '.OOWWOOOWWOO.',
+      'OOWWWOOOWWWOO',
+      'OOWWWO.OWWWOO',
+      'OOOWWOOOWWOOO',
+      '.OROOOROOORO.',
+      '..OORRRRRRO..',
+      '.ORROKKKORRO.',
+      'OBOOROKOROBO.',
+      'ORO.ORRRRO.RO',
+      'OO..OBBBBO..O',
+      '....OB..BO...',
+      '....OR..RO...'
+    ];
+    const drawSprite = (cx, cy, dir, GW) => {
+      const w = SPRITE[0].length, h = SPRITE.length;
+      const x0 = Math.round(cx - w / 2), y0 = Math.round(cy - h);
+      const map = {
+        O: '#0b0e16',
+        R: GW.primary,
+        B: GW.secondary,
+        W: GW.eye === '#12151f' ? '#f4f7fd' : GW.eye,
+        K: '#0b0e16'
+      };
+      for (let r = 0; r < h; r++) {
+        const row = SPRITE[r];
+        for (let c = 0; c < w; c++) {
+          const ch = row[dir > 0 ? c : w - 1 - c];
+          const color = map[ch];
+          if (color) R(x0 + c, y0 + r, 1, 1, color);
+        }
+      }
+    };
+    const drawHero = (G) => {
       if (reduce) return;
+      const GW = G.suit;
       const ox = offX(0.4), oy = offY(0.4);
       if (G.old) {
         const o = G.old;
@@ -294,31 +358,10 @@ export default function RetroCity() {
       }
       if (G.state === 'land' && G.landB) {
         const b = G.landB;
-        const dir = G.dir;
         const lx = Math.round(G.landX + ox);
         const roofY = GY - b.h + oy - Math.round(b.pop * 9) - (b.step ? Math.round(b.h * 0.14) : 0);
-        withAlpha(0.14, () => disc(lx, roofY - 7, 11, GW.pink));
-        pline(lx - 4, roofY - 1, lx - 2, roofY - 5, 2, GW.navy);
-        pline(lx - 2, roofY - 5, lx + 1, roofY - 6, 2, GW.white);
-        R(lx - 5, roofY - 1, 3, 2, GW.pink);
-        pline(lx + 4, roofY - 1, lx + 3, roofY - 4, 2, GW.black);
-        pline(lx + 3, roofY - 4, lx + 1, roofY - 6, 2, GW.white);
-        R(lx + 3, roofY - 1, 3, 2, GW.pink);
-        pline(lx - 1, roofY - 6, lx + dir * 2, roofY - 11, 3, GW.white);
-        R(lx - dir, roofY - 10, 2, 3, GW.black);
-        R(lx, roofY - 8, 1, 1, GW.pink);
-        R(lx + dir, roofY - 7, 1, 1, GW.cyan);
-        R(lx - 1, roofY - 6, 3, 1, GW.black);
-        pline(lx + dir * 2, roofY - 10, lx + dir * 4, roofY - 2, 2, GW.white);
-        R(lx + dir * 4, roofY - 2, 2, 2, GW.pink);
-        pline(lx - dir * 1, roofY - 10, lx - dir * 4, roofY - 6, 2, GW.white);
-        R(lx - dir * 4, roofY - 6, 1, 1, GW.cyan);
-        const hx = lx + dir * 2, hy = roofY - 13;
-        disc(hx, hy, 2, GW.white);
-        R(hx + (dir > 0 ? 0 : -2), hy - 1, 3, 3, GW.skin);
-        R(hx + (dir > 0 ? 1 : -1), hy, 1, 1, GW.black);
-        R(hx - 1, hy - 2, 3, 1, GW.pink);
-        R(hx - dir * 2, hy, 1, 1, GW.cyan);
+        withAlpha(0.14, () => disc(lx, roofY - 7, 10, GW.glow));
+        drawSprite(lx, roofY, G.dir, GW);
         return;
       }
       if (G.state !== 'swing') return;
@@ -331,41 +374,8 @@ export default function RetroCity() {
       withAlpha(0.9, () => pline(hx, hy, ex, ey, 1, GW.web));
       if (prog >= 1) withAlpha(0.5, () => R(ax - 1, ay - 1, 3, 3, GW.web));
 
-      const tb = a - dir * 0.5 + Math.sin(t * 5) * 0.05;
-      const [rx, ry] = vec(a), [bx, by] = vec(tb);
-      const sx = hx + rx * 5, sy = hy + ry * 5;
-      const px = sx + bx * 6, py = sy + by * 6;
-
-      withAlpha(0.1, () => disc(Math.round((hx + px) / 2), Math.round((hy + py) / 2), 13, GW.pink));
-
-      const k1 = 0.35 + 0.28 * Math.sin(t * 7), k2 = -0.3 + 0.28 * Math.sin(t * 7 + 2.3);
-      [[k2, GW.navy], [k1, GW.black]].forEach(([k, shin]) => {
-        const [lx, ly] = vec(tb + k);
-        const kx = px + lx * 3.5, ky = py + ly * 3.5, fx = px + lx * 7, fy = py + ly * 7;
-        pline(px, py, kx, ky, 2, GW.white);
-        pline(kx, ky, fx, fy, 2, shin);
-        R(fx - 1, fy, 2, 2, GW.pink);
-      });
-
-      const [fax, fay] = vec(dir * (1.25 + 0.25 * Math.sin(t * 6)));
-      pline(sx, sy, sx + fax * 5, sy + fay * 5, 2, GW.white);
-      R(sx + fax * 5, sy + fay * 5, 1, 1, GW.cyan);
-
-      pline(sx, sy, px, py, 3, GW.white);
-      pline(sx - dir, sy + 1, px - dir, py, 1, GW.black);
-      R(sx + bx * 2, sy + by * 2, 1, 1, GW.pink);
-      R(sx + bx * 4 + dir, sy + by * 4, 1, 1, GW.cyan);
-      R(px - 1, py, 3, 1, GW.black);
-
-      pline(hx, hy, sx, sy, 2, GW.white);
-      R(hx - 1, hy - 1, 2, 2, GW.pink);
-
-      const hdx = Math.round(sx - bx * 3), hdy = Math.round(sy - by * 3);
-      disc(hdx, hdy, 2, GW.white);
-      R(hdx + (dir > 0 ? 0 : -2), hdy - 1, 3, 3, GW.skin);
-      R(hdx + (dir > 0 ? 1 : -1), hdy, 1, 1, GW.black);
-      R(hdx - 1, hdy - 2, 3, 1, GW.pink);
-      R(hdx - dir * 2, hdy, 1, 1, GW.cyan);
+      withAlpha(0.12, () => disc(Math.round(hx), Math.round(hy + 6), 11, GW.glow));
+      drawSprite(hx, hy + 13, dir, GW);
     };
 
     const frame = (now) => {
@@ -404,44 +414,46 @@ export default function RetroCity() {
       world.mid.forEach((b) => { if (b.flash > 0) b.flash -= dt; });
 
       if (!reduce) {
-        if (G.old) { G.old.life -= dt; if (G.old.life <= 0) G.old = null; }
-        if (G.state === 'wait') {
-          G.timer -= dt;
-          if (G.timer <= 0) { G.state = 'swing'; G.swings = 0; startSwing(G.dir > 0 ? -42 : W + 42, GY - 90 * u); }
-        } else if (G.state === 'land') {
-          G.landT -= dt;
-          if (G.landT <= 0) {
-            const b = G.landB;
-            const roofY = GY - b.h - (b.step ? Math.round(b.h * 0.14) : 0);
-            G.state = 'swing';
-            G.landB = null;
-            startSwing(G.landX, roofY - 12);
-          }
-        } else {
-          G.tt += dt / G.dur;
-          if (G.tt >= 1) {
-            const px = G.ax + G.L * Math.sin(G.a1), py = G.ay + G.L * Math.cos(G.a1);
-            G.old = { ax: G.ax, ay: G.ay, hx: px, hy: py, life: 0.3 };
-            if ((G.dir > 0 && px > W + 50) || (G.dir < 0 && px < -50)) {
-              G.state = 'wait'; G.timer = 2.5 + Math.random() * 4; G.dir = -G.dir; G.swings = 0;
-            } else {
-              const bLand = G.swings >= 2 ? world.mid.find((b) => {
-                const bx = b.x + offX(0.4);
-                return px + offX(0.4) >= bx + 3 && px + offX(0.4) <= bx + b.w - 3 && bx > 24 && bx + b.w < W - 24;
-              }) : null;
-              if (bLand) {
-                G.state = 'land';
-                G.landB = bLand;
-                G.landX = clamp(px, bLand.x + 5, bLand.x + bLand.w - 5);
-                G.landT = 2.2 + Math.random() * 1.4;
-                G.swings = 0;
+        HEROES.forEach((G) => {
+          if (G.old) { G.old.life -= dt; if (G.old.life <= 0) G.old = null; }
+          if (G.state === 'wait') {
+            G.timer -= dt;
+            if (G.timer <= 0) { G.state = 'swing'; G.swings = 0; startSwing(G, G.dir > 0 ? -42 : W + 42, GY - (84 + Math.random() * 18) * u); }
+          } else if (G.state === 'land') {
+            G.landT -= dt;
+            if (G.landT <= 0) {
+              const b = G.landB;
+              const roofY = GY - b.h - (b.step ? Math.round(b.h * 0.14) : 0);
+              G.state = 'swing';
+              G.landB = null;
+              startSwing(G, G.landX, roofY - 12);
+            }
+          } else {
+            G.tt += dt / G.dur;
+            if (G.tt >= 1) {
+              const px = G.ax + G.L * Math.sin(G.a1), py = G.ay + G.L * Math.cos(G.a1);
+              G.old = { ax: G.ax, ay: G.ay, hx: px, hy: py, life: 0.3 };
+              if ((G.dir > 0 && px > W + 50) || (G.dir < 0 && px < -50)) {
+                G.state = 'wait'; G.timer = 2.0 + Math.random() * 3.5; G.dir = -G.dir; G.swings = 0;
               } else {
-                startSwing(px, py);
+                const bLand = G.swings >= 2 ? world.mid.find((b) => {
+                  const bx = b.x + offX(0.4);
+                  return px + offX(0.4) >= bx + 3 && px + offX(0.4) <= bx + b.w - 3 && bx > 24 && bx + b.w < W - 24;
+                }) : null;
+                if (bLand) {
+                  G.state = 'land';
+                  G.landB = bLand;
+                  G.landX = clamp(px, bLand.x + 5, bLand.x + bLand.w - 5);
+                  G.landT = 2.0 + Math.random() * 1.4;
+                  G.swings = 0;
+                } else {
+                  startSwing(G, px, py);
+                }
               }
             }
+            if (G.state === 'swing') G.a = angleAt(G, Math.min(G.tt, 1));
           }
-          if (G.state === 'swing') G.a = angleAt(Math.min(G.tt, 1));
-        }
+        });
       }
 
       ctx.setTransform(1, 0, 0, 1, shake ? Math.round(Math.sin(t * 60) * shake) : 0, shake ? Math.round(Math.cos(t * 47) * shake) : 0);
@@ -549,7 +561,7 @@ export default function RetroCity() {
         withAlpha(a, () => drawText(sg.word, x0, by, sg.c));
       });
 
-      drawGwen();
+      HEROES.forEach((G) => drawHero(G));
 
       depthSides(world.near, 0.7, 0.15, n, P('#1d2939', '#09111d'));
       world.near.forEach((b) => drawBuilding(b, 0.7, col(PAL.near, n), { esc: true, store: true }));
