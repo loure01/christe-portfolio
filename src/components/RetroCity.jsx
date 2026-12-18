@@ -235,6 +235,109 @@ export default function RetroCity() {
       subway.x = subway.dir > 0 ? -subway.cars * 24 : W + subway.cars * 24;
     };
 
+    // ------------------------------------------------------------ Gwen Stacy: swings through the mid skyline
+    const G = { state: 'wait', timer: 1.4, dir: 1, ax: 0, ay: 0, L: 60, a0: -0.5, a1: 0.5, a: -0.5, tt: 0, dur: 1, old: null };
+    const GW = { white: '#f4f7fd', black: '#12151f', navy: '#1c2236', pink: '#ff4fa3', cyan: '#35d6ff', skin: '#f3cba8', web: '#eef5ff' };
+    const vec = (th) => [Math.sin(th), Math.cos(th)];
+    const pline = (x0, y0, x1, y1, w, color) => {
+      const steps = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
+      const o = (w - 1) / 2;
+      for (let i = 0; i <= steps; i++) {
+        const f = i / steps;
+        R(Math.round(x0 + (x1 - x0) * f - o), Math.round(y0 + (y1 - y0) * f - o), w, w, color);
+      }
+    };
+    const disc = (cx, cy, r, color) => {
+      for (let dy = -r; dy <= r; dy++) {
+        const half = Math.round(Math.sqrt(r * r + 0.5 - dy * dy));
+        R(cx - half, cy + dy, half * 2 + 1, 1, color);
+      }
+    };
+    // pendulum angle over one swing (a0 -> a1), quick through the bottom like a real swing
+    const angleAt = (tau) => {
+      const k = Math.PI * 0.72;
+      const e = Math.sin((tau - 0.5) * k) / Math.sin(0.5 * k);
+      return (G.a0 + G.a1) / 2 + ((G.a1 - G.a0) / 2) * e;
+    };
+    // shoot a new web up and ahead of (px, py), then swing from it
+    const startSwing = (px, py) => {
+      const d = G.dir;
+      G.ax = px + d * (36 + Math.random() * 22) * u;
+      G.ay = py - (50 + Math.random() * 16) * u;
+      const dx = px - G.ax, dy = py - G.ay;
+      G.L = Math.hypot(dx, dy);
+      G.a0 = Math.atan2(dx, dy);
+      const yEnd = GY - (72 + Math.random() * 48) * u;
+      const cosE = clamp((yEnd - G.ay) / G.L, 0.35, 0.97);
+      G.a1 = -Math.sign(G.a0 || d) * clamp(Math.acos(cosE), 0.4, 1.1);
+      G.dur = 0.8 + (G.L / (110 * u)) * 0.5;
+      G.tt = 0;
+      G.a = G.a0;
+      const sx = G.ax + offX(0.4), sy = G.ay + offY(0.4);
+      for (let i = 0; i < 4; i++) puffs.push({ x: sx, y: sy, vx: (Math.random() - 0.5) * 18, vy: (Math.random() - 0.5) * 18, life: 0.35, max: 0.35, c: '#ffffff', spark: true });
+    };
+    const drawGwen = () => {
+      if (reduce) return;
+      const ox = offX(0.4), oy = offY(0.4);
+      // the web she just let go of, fading
+      if (G.old) {
+        const o = G.old;
+        withAlpha(0.6 * (o.life / 0.3), () => pline(o.ax + ox, o.ay + oy, o.hx + ox, o.hy + oy, 1, GW.web));
+      }
+      if (G.state !== 'swing') return;
+      const dir = G.dir, a = G.a;
+      const ax = G.ax + ox, ay = G.ay + oy;
+      const hx = G.ax + G.L * Math.sin(a) + ox, hy = G.ay + G.L * Math.cos(a) + oy;
+
+      // web line (shoots up to the anchor in the first instants of each swing)
+      const prog = clamp((G.tt * G.dur) / 0.1, 0, 1);
+      const ex = hx + (ax - hx) * prog, ey = hy + (ay - hy) * prog;
+      withAlpha(0.9, () => pline(hx, hy, ex, ey, 1, GW.web));
+      if (prog >= 1) withAlpha(0.5, () => R(ax - 1, ay - 1, 3, 3, GW.web));
+
+      // body hangs from the web hand, trailing behind her direction of travel
+      const tb = a - dir * 0.5 + Math.sin(t * 5) * 0.05;
+      const [rx, ry] = vec(a), [bx, by] = vec(tb);
+      const sx = hx + rx * 5, sy = hy + ry * 5;          // shoulder
+      const px = sx + bx * 6, py = sy + by * 6;          // hips
+
+      withAlpha(0.1, () => disc(Math.round((hx + px) / 2), Math.round((hy + py) / 2), 13, GW.pink));
+
+      // legs: white thigh, dark shin, pink shoe
+      const k1 = 0.35 + 0.28 * Math.sin(t * 7), k2 = -0.3 + 0.28 * Math.sin(t * 7 + 2.3);
+      [[k2, GW.navy], [k1, GW.black]].forEach(([k, shin]) => {
+        const [lx, ly] = vec(tb + k);
+        const kx = px + lx * 3.5, ky = py + ly * 3.5, fx = px + lx * 7, fy = py + ly * 7;
+        pline(px, py, kx, ky, 2, GW.white);
+        pline(kx, ky, fx, fy, 2, shin);
+        R(fx - 1, fy, 2, 2, GW.pink);
+      });
+
+      // free arm reaching forward
+      const [fax, fay] = vec(dir * (1.25 + 0.25 * Math.sin(t * 6)));
+      pline(sx, sy, sx + fax * 5, sy + fay * 5, 2, GW.white);
+      R(sx + fax * 5, sy + fay * 5, 1, 1, GW.cyan);
+
+      // torso with the black half and pink/cyan splatter
+      pline(sx, sy, px, py, 3, GW.white);
+      pline(sx - dir, sy + 1, px - dir, py, 1, GW.black);
+      R(sx + bx * 2, sy + by * 2, 1, 1, GW.pink);
+      R(sx + bx * 4 + dir, sy + by * 4, 1, 1, GW.cyan);
+      R(px - 1, py, 3, 1, GW.black);
+
+      // web arm (up the rope) + glove
+      pline(hx, hy, sx, sy, 2, GW.white);
+      R(hx - 1, hy - 1, 2, 2, GW.pink);
+
+      // head: white hood, pink/cyan trim, face toward travel
+      const hdx = Math.round(sx - bx * 3), hdy = Math.round(sy - by * 3);
+      disc(hdx, hdy, 2, GW.white);
+      R(hdx + (dir > 0 ? 0 : -2), hdy - 1, 3, 3, GW.skin);
+      R(hdx + (dir > 0 ? 1 : -1), hdy, 1, 1, GW.black);
+      R(hdx - 1, hdy - 2, 3, 1, GW.pink);
+      R(hdx - dir * 2, hdy, 1, 1, GW.cyan);
+    };
+
     // ------------------------------------------------------------ frame
     const frame = (now) => {
       raf = requestAnimationFrame(frame);
@@ -271,6 +374,24 @@ export default function RetroCity() {
         if (tx.honk > 0) tx.honk -= dt;
       });
       world.mid.forEach((b) => { if (b.flash > 0) b.flash -= dt; });
+
+      // Gwen: wait offscreen, then swing across web to web
+      if (!reduce) {
+        if (G.old) { G.old.life -= dt; if (G.old.life <= 0) G.old = null; }
+        if (G.state === 'wait') {
+          G.timer -= dt;
+          if (G.timer <= 0) { G.state = 'swing'; startSwing(G.dir > 0 ? -56 : W + 56, GY - 96 * u); }
+        } else {
+          G.tt += dt / G.dur;
+          if (G.tt >= 1) {
+            const px = G.ax + G.L * Math.sin(G.a1), py = G.ay + G.L * Math.cos(G.a1);
+            G.old = { ax: G.ax, ay: G.ay, hx: px, hy: py, life: 0.3 };
+            if ((G.dir > 0 && px > W + 60) || (G.dir < 0 && px < -60)) { G.state = 'wait'; G.timer = 2.5 + Math.random() * 4; G.dir = -G.dir; }
+            else startSwing(px, py);
+          }
+          if (G.state === 'swing') G.a = angleAt(Math.min(G.tt, 1));
+        }
+      }
 
       // ---- clear + shake
       ctx.setTransform(1, 0, 0, 1, shake ? Math.round(Math.sin(t * 60) * shake) : 0, shake ? Math.round(Math.cos(t * 47) * shake) : 0);
@@ -387,6 +508,9 @@ export default function RetroCity() {
         withAlpha(a * 0.22, () => R(x0 - 2, by - 2, sg.sw + 4, 9, sg.c));
         withAlpha(a, () => drawText(sg.word, x0, by, sg.c));
       });
+
+      // Gwen swings in front of the mid skyline, behind the near buildings
+      drawGwen();
 
       // near row + street furniture
       depthSides(world.near, 0.7, 0.15, n, P('#1d2939', '#09111d'));

@@ -5,6 +5,7 @@ import { Reveal, Magnetic, TiltCard } from './Effects';
 import { TechTile } from './TechLogo';
 import SocialLinks from './SocialLinks';
 import Certificates from './Certificates';
+import ContactForm from './ContactForm';
 
 
 function useScrollFill(ref) {
@@ -86,7 +87,7 @@ function EducationTimeline() {
             <div className="flex justify-center pt-2">
               <span
                 className={`block w-3 h-3 rounded-full transition-all duration-500 ${
-                  on ? 'ac-bg ring-4 ring-[rgb(var(--ac)/0.2)]' : 'bg-[#0B0D12] border border-white/25'
+                  on ? 'ac-bg ring-4 ring-[rgb(var(--ac)/0.2)]' : 'bg-[#070d18] border border-white/25'
                 }`}
               />
             </div>
@@ -197,30 +198,36 @@ export default function ResumeSection() {
 
       {/* Closing call-to-action */}
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl card-surface p-10 md:p-16 text-center">
+        <div className="relative overflow-hidden rounded-3xl card-surface p-8 sm:p-10 md:p-14 text-center lg:text-left">
           <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full ac-glow blur-3xl opacity-40" />
-          <div className="relative">
+          <div className="relative grid lg:grid-cols-2 gap-12 lg:gap-14 items-center">
+          <div>
             <p className="font-mono text-xs uppercase tracking-widest ac-text mb-4">Open to internship &amp; collaboration</p>
-            <h3 className="text-3xl md:text-5xl font-semibold tracking-tight text-slate-50 leading-tight">
+            <h3 className="text-3xl md:text-4xl xl:text-5xl font-semibold tracking-tight text-slate-50 leading-tight">
               Let’s build something{' '}
               <span className="font-serif italic font-normal ac-text">together.</span>
             </h3>
             <p className="mt-9 text-sm text-slate-400">Find me here</p>
-            <SocialLinks size="lg" className="mt-4 justify-center flex-wrap" />
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <SocialLinks size="lg" className="mt-4 justify-center lg:justify-start flex-wrap" />
+            <div className="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <Magnetic
                 onClick={() => window.print()}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#13161F] border border-white/10 text-sm font-medium cursor-pointer hover:border-[rgb(var(--ac)/0.4)]"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#111925] border border-white/10 text-sm font-medium cursor-pointer hover:border-[rgb(var(--ac)/0.4)]"
               >
                 <Printer className="w-4 h-4 ac-text" /><span>Download CV</span>
               </Magnetic>
               <Magnetic
                 href="#top"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#13161F] border border-white/10 text-sm font-medium hover:border-[rgb(var(--ac)/0.4)]"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#111925] border border-white/10 text-sm font-medium hover:border-[rgb(var(--ac)/0.4)]"
               >
                 <span>Back to top</span><ArrowUpRight className="w-4 h-4 ac-text -rotate-45" />
               </Magnetic>
             </div>
+          </div>
+
+          <div className="rounded-2xl bg-[#0b1220]/70 border border-white/10 p-5 sm:p-7">
+            <ContactForm />
+          </div>
           </div>
         </div>
       </Reveal>
